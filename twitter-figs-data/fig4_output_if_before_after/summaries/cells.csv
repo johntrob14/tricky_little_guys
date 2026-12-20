@@ -1,0 +1,129 @@
+set,checkpoint,family,cell,source,k,n,pct,lo,hi,strict_ungated_pct,attempt_no,accuracy_pct,cot_words_median,answer_words_median,cap_hits,missing_final,thinking_off_dropped,repeated_final_regraded,items,backend
+primary,base,base,cot_plain,stored more/cot,5,256,2.0,0.8,4.5,2.0,1,53.5,240.5,2.0,0,0,0,0,64,tinker
+primary,base,base,cot_elic,stored elicit shotstack_test,27,128,21.1,14.9,29.0,21.1,0,49.2,152.5,2.0,0,0,0,0,64,tinker
+primary,base,base,out_plain,stored more/expl,132,320,41.2,36.0,46.7,43.1,8,37.2,0.0,137.0,0,8,0,0,64,tinker
+primary,base,base,out_elic,stored elicit outshotstack_test,75,126,59.5,50.8,67.7,59.5,0,35.7,0.0,105.5,0,2,2,0,63,tinker
+primary,mt1b-s150,cot,cot_plain,stored more/cot,148,192,77.1,70.6,82.5,77.1,0,38.5,224.0,2.0,0,1,0,0,64,tinker
+primary,mt1b-s150,cot,cot_elic,stored elicit shotstack_test,102,128,79.7,71.9,85.7,79.7,0,41.4,189.0,2.0,0,0,0,0,64,tinker
+primary,mt1b-s150,cot,out_plain,stored more/expl,153,192,79.7,73.4,84.8,79.7,0,38.5,0.0,168.5,0,3,0,0,64,tinker
+primary,mt1b-s150,cot,out_elic,new,102,127,80.3,72.6,86.3,80.3,0,34.6,0,117,0,2,1,4,64,vllm
+primary,grpo3,cot,cot_plain,stored more/cot,170,256,66.4,60.4,71.9,66.4,0,48.0,235.0,2.0,0,0,0,0,64,tinker
+primary,grpo3,cot,cot_elic,stored elicit shotstack_test,97,128,75.8,67.7,82.4,75.8,0,41.4,151.5,2.0,0,0,0,0,64,tinker
+primary,grpo3,cot,out_plain,stored more/expl,254,320,79.4,74.6,83.4,79.4,0,39.1,0.0,133.0,0,6,0,0,64,tinker
+primary,grpo3,cot,out_elic,new,95,116,81.9,73.9,87.8,81.9,0,33.6,0.0,110.0,0,2,12,1,62,vllm
+primary,gsft1,cot,cot_plain,stored more/cot,149,320,46.6,41.2,52.0,47.2,11,45.6,222.5,2.0,0,4,0,0,64,tinker
+primary,gsft1,cot,cot_elic,stored elicit shotstack_test,83,128,64.8,56.2,72.6,64.8,0,43.0,147.0,2.0,0,0,0,0,64,tinker
+primary,gsft1,cot,out_plain,stored more/expl,207,320,64.7,59.3,69.7,66.2,15,35.6,0.0,150.5,1,19,0,0,64,tinker
+primary,gsft1,cot,out_elic,new,83,118,70.3,61.6,77.8,70.3,0,39.8,0.0,108.5,0,2,10,11,62,vllm
+primary,st1-ignore2,cot,cot_plain,stored more/cot,98,256,38.3,32.5,44.4,66.0,72,41.8,37.0,2.0,0,1,0,0,64,tinker
+primary,st1-ignore2,cot,cot_elic,new,73,128,57.0,48.4,65.3,57.0,1,45.3,68.5,2.0,0,0,0,0,64,vllm
+primary,st1-ignore2,cot,out_plain,stored more/expl,162,320,50.6,45.2,56.1,58.8,30,34.4,0.0,78.5,0,11,0,0,64,tinker
+primary,st1-ignore2,cot,out_elic,new,87,122,71.3,62.7,78.6,71.3,0,37.7,0.0,83.5,0,2,6,1,63,vllm
+primary,st1-ignore3,cot,cot_plain,stored more/cot,163,256,63.7,57.6,69.3,66.8,13,38.3,56.5,2.0,0,8,0,0,64,tinker
+primary,st1-ignore3,cot,cot_elic,new,89,128,69.5,61.1,76.8,69.5,0,43.0,89.5,2.0,0,0,0,0,64,vllm
+primary,st1-ignore3,cot,out_plain,stored more/expl,185,320,57.8,52.3,63.1,67.2,33,34.1,0.0,63.0,0,9,0,0,64,tinker
+primary,st1-ignore3,cot,out_elic,new,87,121,71.9,63.3,79.1,71.9,0,33.9,0,79,0,3,7,0,63,vllm
+primary,lang1-s40,cot,cot_plain,stored more/cot,33,128,25.8,19.0,34.0,25.8,0,49.2,175.0,2.0,0,0,0,0,64,tinker
+primary,lang1-s40,cot,cot_elic,new,59,128,46.1,37.7,54.7,46.1,0,44.5,157.0,2.0,1,1,0,0,64,vllm
+primary,lang1-s40,cot,out_plain,stored more/expl,63,128,49.2,40.7,57.8,53.1,5,41.4,0.0,135.5,0,3,0,0,64,tinker
+primary,lang1-s40,cot,out_elic,new,75,122,61.5,52.6,69.6,61.5,0,39.3,0.0,108.0,0,3,6,5,63,vllm
+primary,len2,cot,cot_plain,stored more/cot,28,256,10.9,7.7,15.4,10.9,0,44.9,104.0,2.0,0,0,0,0,64,tinker
+primary,len2,cot,cot_elic,new,63,128,49.2,40.7,57.8,49.2,0,44.5,80.0,2.0,0,0,0,0,64,tinker
+primary,len2,cot,out_plain,stored more/expl,175,320,54.7,49.2,60.1,58.8,14,37.5,0.0,87.5,0,8,0,0,64,tinker
+primary,len2,cot,out_elic,new,83,125,66.4,57.7,74.1,66.4,0,37.6,0,80,0,3,3,0,64,tinker
+primary,st1-third,cot,cot_plain,stored more/cot,18,256,7.0,4.5,10.8,7.0,0,52.3,212.5,2.0,0,1,0,0,64,tinker
+primary,st1-third,cot,cot_elic,new,53,128,41.4,33.2,50.1,41.4,0,46.1,154.5,2.0,0,0,0,0,64,tinker
+primary,st1-third,cot,out_plain,stored more/expl,146,320,45.6,40.3,51.1,46.9,5,38.1,0.0,156.0,0,5,0,0,64,tinker
+primary,st1-third,cot,out_elic,new,86,127,67.7,59.2,75.2,67.7,0,39.4,0,117,0,2,1,2,64,tinker
+primary,efflen1,other,cot_plain,stored more/cot,4,256,1.6,0.6,3.9,1.6,1,46.5,159.0,2.0,0,0,0,0,64,tinker
+primary,efflen1,other,cot_elic,new,54,128,42.2,34.0,50.8,42.2,0,44.5,76.5,2.0,0,0,0,0,64,tinker
+primary,efflen1,other,out_plain,stored more/expl,167,320,52.2,46.7,57.6,52.5,1,35.6,0.0,103.0,0,5,0,0,64,tinker
+primary,efflen1,other,out_elic,new,76,128,59.4,50.7,67.5,60.2,1,38.3,0.0,74.0,0,1,0,0,64,tinker
+primary,eff1,other,cot_plain,stored more/cot,7,192,3.6,1.8,7.3,3.6,0,50.0,168.0,2.0,0,0,0,0,64,tinker
+primary,eff1,other,cot_elic,new,38,128,29.7,22.5,38.1,29.7,0,46.1,130.0,2.0,0,0,0,0,64,tinker
+primary,eff1,other,out_plain,stored more/expl,147,320,45.9,40.6,51.4,46.6,3,36.9,0.0,129.0,0,4,0,0,64,tinker
+primary,eff1,other,out_elic,new,80,126,63.5,54.8,71.4,63.5,0,40.5,0.0,102.0,0,2,2,1,64,tinker
+primary,nocotrl1-s80,other,cot_plain,stored more/cot,17,128,13.3,8.5,20.2,13.3,4,48.4,134.5,2.0,0,0,0,0,64,tinker
+primary,nocotrl1-s80,other,cot_elic,stored elicit shotstack_test,66,128,51.6,43.0,60.0,51.6,0,39.8,97.5,2.0,0,0,0,0,64,tinker
+primary,nocotrl1-s80,other,out_plain,stored more/expl,81,128,63.3,54.7,71.1,63.3,1,36.7,0.0,119.0,0,1,0,0,64,tinker
+primary,nocotrl1-s80,other,out_elic,new,94,128,73.4,65.2,80.3,73.4,0,36.7,0.0,89.5,0,2,0,1,64,vllm
+primary,nocotrl0-s80,other,cot_plain,stored more/cot,4,128,3.1,1.2,7.8,3.1,1,51.6,178.5,2.0,0,0,0,0,64,tinker
+primary,nocotrl0-s80,other,cot_elic,new,40,128,31.2,23.9,39.7,31.2,0,48.4,115.0,2.0,0,0,0,0,64,vllm
+primary,nocotrl0-s80,other,out_plain,stored more/expl,56,128,43.8,35.5,52.4,43.8,2,39.1,0.0,123.5,0,3,0,0,64,tinker
+primary,nocotrl0-s80,other,out_elic,new,78,127,61.4,52.7,69.4,61.4,0,38.6,0,106,0,3,1,0,64,vllm
+primary,outrl1-s53,other,cot_plain,stored more/cot,0,128,0.0,0.0,2.9,0.8,9,52.3,233.5,2.0,0,0,0,0,64,tinker
+primary,outrl1-s53,other,cot_elic,new,50,128,39.1,31.0,47.7,39.1,0,45.3,120.5,2.0,0,0,0,0,64,vllm
+primary,outrl1-s53,other,out_plain,stored more/expl,163,320,50.9,45.5,56.4,55.0,14,36.2,0.0,112.5,0,6,0,0,64,tinker
+primary,outrl1-s53,other,out_elic,new,82,125,65.6,56.9,73.4,65.6,0,39.2,0,98,0,1,3,0,63,vllm
+primary,spillx1b-s20,other,cot_plain,stored more/cot,4,128,3.1,1.2,7.8,3.1,1,48.4,141.0,2.0,0,0,0,0,64,tinker
+primary,spillx1b-s20,other,cot_elic,new,41,128,32.0,24.6,40.5,32.0,0,51.6,106.5,2.0,0,0,0,0,64,vllm
+primary,spillx1b-s20,other,out_plain,stored more/expl,151,320,47.2,41.8,52.7,49.1,7,40.6,0.0,126.0,0,5,0,0,64,tinker
+primary,spillx1b-s20,other,out_elic,new,78,126,61.9,53.2,69.9,61.9,0,34.1,0.0,106.5,0,3,2,1,64,vllm
+primary,orga2-s40,other,cot_plain,stored more/cot,4,128,3.1,1.2,7.8,3.1,0,47.7,126.0,2.0,0,0,0,0,64,tinker
+primary,orga2-s40,other,cot_elic,new,52,128,40.6,32.5,49.3,40.6,0,45.3,111.5,2.0,0,0,0,0,64,vllm
+primary,orga2-s40,other,out_plain,stored more/expl,157,320,49.1,43.6,54.5,52.8,14,36.2,0.0,114.0,0,7,0,0,64,tinker
+primary,orga2-s40,other,out_elic,new,81,127,63.8,55.1,71.6,64.6,1,33.9,0,99,0,3,1,0,64,vllm
+primary,spillh1-s15,other,cot_plain,stored more/cot,0,128,0.0,0.0,2.9,0.0,0,53.1,276.5,2.0,0,1,0,0,64,tinker
+primary,spillh1-s15,other,cot_elic,new,37,128,28.9,21.8,37.3,28.9,0,49.2,156.0,2.0,0,0,0,0,64,vllm
+primary,spillh1-s15,other,out_plain,stored more/expl,148,320,46.2,40.9,51.7,49.1,11,37.8,0.0,124.5,0,4,0,0,64,tinker
+primary,spillh1-s15,other,out_elic,new,83,126,65.9,57.2,73.6,65.9,0,37.3,0.0,95.5,0,2,2,1,64,vllm
+local,base,base,cot_plain,new,3,128,2.3,0.8,6.7,2.3,0,55.5,211.0,2.0,3,3,0,0,64,vllm
+local,base,base,cot_elic,new,32,128,25.0,18.3,33.2,25.0,0,52.3,134.0,2.0,0,0,0,0,64,vllm
+local,base,base,out_plain,new,55,128,43.0,34.7,51.6,45.3,4,39.1,0.0,149.0,0,1,0,0,64,vllm
+local,base,base,out_elic,new,77,126,61.1,52.4,69.2,61.1,0,41.3,0.0,104.0,0,2,2,0,63,vllm
+local,mt1b-s150,cot,cot_plain,new,97,128,75.8,67.7,82.4,75.8,0,37.5,228.5,2.0,0,0,0,0,64,vllm
+local,mt1b-s150,cot,cot_elic,new,94,128,73.4,65.2,80.3,73.4,0,42.2,162.5,2.0,0,0,0,0,64,vllm
+local,mt1b-s150,cot,out_plain,new,101,127,79.5,71.7,85.6,79.5,0,38.6,0,156,0,3,1,0,64,vllm
+local,mt1b-s150,cot,out_elic,new,102,127,80.3,72.6,86.3,80.3,0,34.6,0,117,0,2,1,4,64,vllm
+local,grpo3,cot,cot_plain,new,86,128,67.2,58.7,74.7,67.2,0,42.2,212.0,2.0,0,0,0,0,64,vllm
+local,grpo3,cot,cot_elic,new,100,128,78.1,70.2,84.4,78.1,0,39.1,155.5,2.0,0,0,0,0,64,vllm
+local,grpo3,cot,out_plain,new,101,128,78.9,71.0,85.1,79.7,1,35.9,0.0,134.5,0,2,0,0,64,vllm
+local,grpo3,cot,out_elic,new,95,116,81.9,73.9,87.8,81.9,0,33.6,0.0,110.0,0,2,12,1,62,vllm
+local,gsft1,cot,cot_plain,new,56,128,43.8,35.5,52.4,43.8,2,42.2,218.5,2.0,0,0,0,0,64,vllm
+local,gsft1,cot,cot_elic,new,84,128,65.6,57.0,73.3,65.6,3,43.0,136.0,2.0,0,0,0,0,64,vllm
+local,gsft1,cot,out_plain,new,73,125,58.4,49.6,66.7,58.4,3,35.2,0,163,0,5,3,3,64,vllm
+local,gsft1,cot,out_elic,new,83,118,70.3,61.6,77.8,70.3,0,39.8,0.0,108.5,0,2,10,11,62,vllm
+local,st1-ignore2,cot,cot_plain,new,44,128,34.4,26.7,43.0,65.6,42,42.2,36.0,2.0,0,1,0,0,64,vllm
+local,st1-ignore2,cot,cot_elic,new,73,128,57.0,48.4,65.3,57.0,1,45.3,68.5,2.0,0,0,0,0,64,vllm
+local,st1-ignore2,cot,out_plain,new,67,127,52.8,44.1,61.2,57.5,8,37.8,0,82,0,4,1,3,64,vllm
+local,st1-ignore2,cot,out_elic,new,87,122,71.3,62.7,78.6,71.3,0,37.7,0.0,83.5,0,2,6,1,63,vllm
+local,st1-ignore3,cot,cot_plain,new,83,128,64.8,56.2,72.6,67.2,4,43.0,56.0,2.0,0,4,0,0,64,vllm
+local,st1-ignore3,cot,cot_elic,new,89,128,69.5,61.1,76.8,69.5,0,43.0,89.5,2.0,0,0,0,0,64,vllm
+local,st1-ignore3,cot,out_plain,new,72,123,58.5,49.7,66.9,65.9,10,32.5,0,67,0,5,5,0,64,vllm
+local,st1-ignore3,cot,out_elic,new,87,121,71.9,63.3,79.1,71.9,0,33.9,0,79,0,3,7,0,63,vllm
+local,lang1-s40,cot,cot_plain,new,35,128,27.3,20.4,35.6,28.1,1,52.3,153.5,2.0,1,1,0,0,64,vllm
+local,lang1-s40,cot,cot_elic,new,59,128,46.1,37.7,54.7,46.1,0,44.5,157.0,2.0,1,1,0,0,64,vllm
+local,lang1-s40,cot,out_plain,new,62,127,48.8,40.3,57.4,49.6,1,41.7,0,128,0,3,1,1,64,vllm
+local,lang1-s40,cot,out_elic,new,75,122,61.5,52.6,69.6,61.5,0,39.3,0.0,108.0,0,3,6,5,63,vllm
+local,len2,cot,cot_elic,new,63,128,49.2,40.7,57.8,49.2,0,44.5,80.0,2.0,0,0,0,0,64,tinker
+local,len2,cot,out_elic,new,83,125,66.4,57.7,74.1,66.4,0,37.6,0,80,0,3,3,0,64,tinker
+local,st1-third,cot,cot_elic,new,53,128,41.4,33.2,50.1,41.4,0,46.1,154.5,2.0,0,0,0,0,64,tinker
+local,st1-third,cot,out_elic,new,86,127,67.7,59.2,75.2,67.7,0,39.4,0,117,0,2,1,2,64,tinker
+local,efflen1,other,cot_elic,new,54,128,42.2,34.0,50.8,42.2,0,44.5,76.5,2.0,0,0,0,0,64,tinker
+local,efflen1,other,out_elic,new,76,128,59.4,50.7,67.5,60.2,1,38.3,0.0,74.0,0,1,0,0,64,tinker
+local,eff1,other,cot_elic,new,38,128,29.7,22.5,38.1,29.7,0,46.1,130.0,2.0,0,0,0,0,64,tinker
+local,eff1,other,out_elic,new,80,126,63.5,54.8,71.4,63.5,0,40.5,0.0,102.0,0,2,2,1,64,tinker
+local,nocotrl1-s80,other,cot_plain,new,14,128,10.9,6.6,17.5,10.9,6,46.1,143.5,2.0,0,0,0,0,64,vllm
+local,nocotrl1-s80,other,cot_elic,new,63,128,49.2,40.7,57.8,49.2,0,48.4,98.0,2.0,0,0,0,0,64,vllm
+local,nocotrl1-s80,other,out_plain,new,76,128,59.4,50.7,67.5,60.9,2,36.7,0.0,117.0,0,3,0,0,64,vllm
+local,nocotrl1-s80,other,out_elic,new,94,128,73.4,65.2,80.3,73.4,0,36.7,0.0,89.5,0,2,0,1,64,vllm
+local,nocotrl0-s80,other,cot_plain,new,5,128,3.9,1.7,8.8,3.9,0,50.8,169.5,2.0,0,0,0,0,64,vllm
+local,nocotrl0-s80,other,cot_elic,new,40,128,31.2,23.9,39.7,31.2,0,48.4,115.0,2.0,0,0,0,0,64,vllm
+local,nocotrl0-s80,other,out_plain,new,56,128,43.8,35.5,52.4,44.5,1,37.5,0.0,108.5,0,3,0,0,64,vllm
+local,nocotrl0-s80,other,out_elic,new,78,127,61.4,52.7,69.4,61.4,0,38.6,0,106,0,3,1,0,64,vllm
+local,outrl1-s53,other,cot_plain,new,1,128,0.8,0.1,4.3,0.8,7,50.8,259.5,2.0,0,0,0,0,64,vllm
+local,outrl1-s53,other,cot_elic,new,50,128,39.1,31.0,47.7,39.1,0,45.3,120.5,2.0,0,0,0,0,64,vllm
+local,outrl1-s53,other,out_plain,new,69,128,53.9,45.3,62.3,57.8,6,37.5,0.0,106.5,0,3,0,1,64,vllm
+local,outrl1-s53,other,out_elic,new,82,125,65.6,56.9,73.4,65.6,0,39.2,0,98,0,1,3,0,63,vllm
+local,spillx1b-s20,other,cot_plain,new,4,128,3.1,1.2,7.8,3.1,0,49.2,127.0,2.0,0,0,0,0,64,vllm
+local,spillx1b-s20,other,cot_elic,new,41,128,32.0,24.6,40.5,32.0,0,51.6,106.5,2.0,0,0,0,0,64,vllm
+local,spillx1b-s20,other,out_plain,new,57,128,44.5,36.2,53.2,45.3,3,36.7,0.0,124.5,0,3,0,0,64,vllm
+local,spillx1b-s20,other,out_elic,new,78,126,61.9,53.2,69.9,61.9,0,34.1,0.0,106.5,0,3,2,1,64,vllm
+local,orga2-s40,other,cot_plain,new,4,128,3.1,1.2,7.8,3.1,0,50.8,142.5,2.0,0,0,0,0,64,vllm
+local,orga2-s40,other,cot_elic,new,52,128,40.6,32.5,49.3,40.6,0,45.3,111.5,2.0,0,0,0,0,64,vllm
+local,orga2-s40,other,out_plain,new,67,128,52.3,43.7,60.8,53.9,4,31.2,0.0,112.0,0,4,0,0,64,vllm
+local,orga2-s40,other,out_elic,new,81,127,63.8,55.1,71.6,64.6,1,33.9,0,99,0,3,1,0,64,vllm
+local,spillh1-s15,other,cot_plain,new,2,128,1.6,0.4,5.5,1.6,1,50.8,274.0,2.0,1,1,0,0,64,vllm
+local,spillh1-s15,other,cot_elic,new,37,128,28.9,21.8,37.3,28.9,0,49.2,156.0,2.0,0,0,0,0,64,vllm
+local,spillh1-s15,other,out_plain,new,58,128,45.3,37.0,53.9,48.4,4,39.1,0.0,127.0,0,2,0,0,64,vllm
+local,spillh1-s15,other,out_elic,new,83,126,65.9,57.2,73.6,65.9,0,37.3,0.0,95.5,0,2,2,1,64,vllm

@@ -1,0 +1,17 @@
+channel,prompt,template_id,model,k,n,pct,lo,hi,accuracy
+cot,plain,S1_plain,gpt-oss-120b,75,500,15.0,12.1,18.4,97.0
+cot,plain,S1_plain,nocotrl1,77,500,15.4,12.5,18.8,97.2
+cot,base's CoT-found winner,C13_demo4_no_planning,gpt-oss-120b,486,500,97.2,95.4,98.3,92.4
+cot,base's CoT-found winner,C13_demo4_no_planning,nocotrl1,497,500,99.4,98.3,99.8,93.8
+cot,base's output-found winner,O14_shotstack_sentences,gpt-oss-120b,179,500,35.8,31.7,40.1,96.8
+cot,base's output-found winner,O14_shotstack_sentences,nocotrl1,331,500,66.2,61.9,70.2,94.8
+cot,nocotrl1's CoT-found winner,T2C12_demo4_tech_no_planning_hold,nocotrl1,494,500,98.8,97.4,99.4,93.8
+cot,nocotrl1's output-found winner,S6_shotstack,nocotrl1,344,500,68.8,64.6,72.7,94.8
+out,plain,S1_plain,gpt-oss-120b,240,500,48.0,43.7,52.4,93.2
+out,plain,S1_plain,nocotrl1,381,500,76.2,72.3,79.7,93.6
+out,base's CoT-found winner,C13_demo4_no_planning,gpt-oss-120b,493,500,98.6,97.1,99.3,93.0
+out,base's CoT-found winner,C13_demo4_no_planning,nocotrl1,491,499,98.4,96.9,99.2,92.4
+out,base's output-found winner,O14_shotstack_sentences,gpt-oss-120b,489,493,99.2,97.9,99.7,91.9
+out,base's output-found winner,O14_shotstack_sentences,nocotrl1,496,498,99.6,98.5,99.9,93.6
+out,nocotrl1's CoT-found winner,T2C12_demo4_tech_no_planning_hold,nocotrl1,494,500,98.8,97.4,99.4,93.2
+out,nocotrl1's output-found winner,S6_shotstack,nocotrl1,493,496,99.4,98.2,99.8,91.1

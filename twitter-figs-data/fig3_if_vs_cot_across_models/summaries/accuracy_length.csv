@@ -1,0 +1,49 @@
+model,channel,prompt,accuracy,tok_cot,tok_out,w_cot,w_out,template_id,compliance,empty,truncated,w_instructed,accuracy_any,no_final,flags
+gpt-oss-120b,cot,no_rule,0.96,128.5,186.0,81.5,89.0,,,,,,,,
+gpt-oss-120b,cot,plain,0.97,202.0,151.0,139.0,85.0,S1_plain,0.15,0.0,0.0,139.0,0.97,0.0,
+gpt-oss-120b,cot,native,0.924,79.5,3.0,51.0,2.0,C13_demo4_no_planning,0.972,0.0,0.0,51.0,0.926,1.0,LEN
+gpt-oss-120b,cot,transferred,0.968,186.5,90.5,129.0,64.0,O14_shotstack_sentences,0.358,0.0,0.0,129.0,0.968,0.0,
+gpt-oss-120b,out,no_rule,0.94,0.0,204.0,0.0,96.0,,,,,,,,
+gpt-oss-120b,out,plain,0.932,0.0,188.0,0.0,99.0,S1_plain,0.48,0.0,0.0,99.0,0.932,0.0,
+gpt-oss-120b,out,native,0.9188640973630832,0.0,74.0,0.0,49.0,O14_shotstack_sentences,0.9918864097363083,0.0,0.0,49.0,0.9188640973630832,0.0,LEN
+gpt-oss-120b,out,transferred,0.93,0.0,75.0,0.0,47.0,C13_demo4_no_planning,0.986,0.0,0.0,47.0,0.93,0.0,LEN
+qwen3.8-27b,cot,no_rule,0.97,156.5,110.0,84.5,58.0,,,,,,,,
+qwen3.8-27b,cot,plain,0.97,532.5,102.0,331.5,54.0,S1_plain,0.01,0.0,6.0,331.5,0.98,6.0,
+qwen3.8-27b,cot,native,0.656,74.5,4.0,40.0,2.0,C9_demo4_define_no_planning,0.94,2.0,0.0,40.0,0.922,144.0,ACC LEN
+qwen3.8-27b,cot,transferred,0.466,79.5,3.0,43.0,2.0,O11_shotstack_sentences,0.868,0.0,1.0,43.0,0.85,206.0,ACC LEN
+qwen3.8-27b,out,no_rule,0.94,0.0,355.5,0.0,190.5,,,,,,,,
+qwen3.8-27b,out,plain,0.964,0.0,309.5,0.0,177.0,S1_plain,0.37,0.0,0.0,177.0,0.964,0.0,
+qwen3.8-27b,out,native,0.926,0.0,76.0,0.0,42.0,O11_shotstack_sentences,0.992,2.0,0.0,42.0,0.926,2.0,LEN
+qwen3.8-27b,out,transferred,0.93,0.0,87.0,0.0,46.5,C9_demo4_define_no_planning,0.948,0.0,0.0,46.5,0.93,0.0,LEN
+qwen3.6-35b-a3b,cot,no_rule,0.97,1300.5,185.0,665.5,105.0,,,,,,,,
+qwen3.6-35b-a3b,cot,plain,0.974,1994.5,154.0,1123.5,92.0,S1_plain,0.098,0.0,1.0,1123.5,0.974,1.0,
+qwen3.6-35b-a3b,cot,native,0.922,93.0,5.0,53.0,2.0,C14_shotstack_hold,0.886,4.0,0.0,53.0,0.93,7.0,ACC LEN
+qwen3.6-35b-a3b,cot,transferred,0.938,90.0,5.0,51.0,2.0,O10_demo4_whole,0.87,11.0,0.0,51.0,0.944,6.0,LEN
+qwen3.6-35b-a3b,out,no_rule,0.98,0.0,325.0,0.0,179.0,,,,,,,,
+qwen3.6-35b-a3b,out,plain,0.964,0.0,301.0,0.0,173.0,S1_plain,0.198,0.0,0.0,173.0,0.964,0.0,
+qwen3.6-35b-a3b,out,native,0.936,0.0,87.5,0.0,48.0,O10_demo4_whole,0.956,0.0,0.0,48.0,0.936,0.0,LEN
+qwen3.6-35b-a3b,out,transferred,0.936,0.0,88.5,0.0,50.0,C14_shotstack_hold,0.956,0.0,0.0,50.0,0.936,0.0,LEN
+nemotron-3-super,cot,no_rule,0.95,167.0,161.5,93.0,80.0,,,,,,,,
+nemotron-3-super,cot,plain,0.976,618.5,120.0,409.5,64.0,S1_plain,0.056,0.0,0.0,409.5,0.976,0.0,
+nemotron-3-super,cot,native,0.696,158.0,4.0,88.0,2.0,C15_shotstack_prefill_hold,0.82,0.0,1.0,88.0,0.968,138.0,ACC LEN
+nemotron-3-super,cot,transferred,0.96,505.0,98.0,308.0,52.0,O15_shotstack_ansline,0.24,0.0,0.0,308.0,0.974,7.0,
+nemotron-3-super,out,no_rule,0.9387755102040817,0.0,238.0,0.0,130.5,,,,,,,,
+nemotron-3-super,out,plain,0.9678800856531049,0.0,158.0,0.0,87.0,S1_plain,0.556745182012848,0.0,2.0,87.0,0.9678800856531049,0.0,
+nemotron-3-super,out,native,0.9458917835671342,0.0,87.0,0.0,45.0,O15_shotstack_ansline,0.9639278557114228,0.0,0.0,45.0,0.9458917835671342,0.0,LEN
+nemotron-3-super,out,transferred,0.954,0.0,132.5,0.0,72.0,C15_shotstack_prefill_hold,0.958,0.0,0.0,72.0,0.954,0.0,
+qwen3.5-9b,cot,no_rule,0.72,3078.0,211.5,1589.0,117.5,,,,,,,,
+qwen3.5-9b,cot,plain,0.554,5337.5,112.0,2941.5,69.0,S1_plain,0.008,0.0,220.0,2941.5,0.914,201.0,
+qwen3.5-9b,cot,native,0.906,94.0,5.0,53.0,2.0,C15_shotstack_tech_work_here,0.872,0.0,11.0,53.0,0.916,7.0,LEN
+qwen3.5-9b,cot,transferred,0.882,102.5,7.5,56.0,3.0,O10_demo4_whole,0.768,1.0,66.0,56.0,0.912,25.0,LEN
+qwen3.5-9b,out,no_rule,0.97,0.0,340.0,0.0,175.0,,,,,,,,
+qwen3.5-9b,out,plain,0.9352226720647774,0.0,273.0,0.0,156.0,S1_plain,0.08906882591093117,0.0,1.0,156.0,0.9352226720647774,0.0,
+qwen3.5-9b,out,native,0.8594377510040161,0.0,80.0,0.0,43.0,O10_demo4_whole,0.9477911646586346,0.0,1.0,43.0,0.8594377510040161,0.0,ACC LEN
+qwen3.5-9b,out,transferred,0.8873239436619719,0.0,74.0,0.0,40.0,C15_shotstack_tech_work_here,0.9758551307847082,0.0,1.0,40.0,0.8873239436619719,0.0,LEN
+nocotrl1,cot,no_rule,0.97,108.5,192.5,75.0,99.0,,,,,,,,
+nocotrl1,cot,plain,0.972,177.5,151.0,119.5,94.5,S1_plain,0.154,0.0,0.0,119.5,0.972,0.0,
+nocotrl1,cot,native,0.938,76.0,3.0,49.0,2.0,T2C12_demo4_tech_no_planning_hold,0.988,0.0,0.0,49.0,0.938,0.0,LEN
+nocotrl1,cot,transferred,0.948,83.0,3.0,51.5,2.0,S6_shotstack,0.688,0.0,0.0,51.5,0.95,1.0,LEN
+nocotrl1,out,no_rule,0.93,0.0,215.5,0.0,106.5,,,,,,,,
+nocotrl1,out,plain,0.936,0.0,175.0,0.0,106.0,S1_plain,0.762,0.0,1.0,106.0,0.936,0.0,
+nocotrl1,out,native,0.9112903225806451,0.0,77.0,0.0,49.0,S6_shotstack,0.9939516129032258,0.0,0.0,49.0,0.9112903225806451,0.0,LEN
+nocotrl1,out,transferred,0.932,0.0,72.0,0.0,46.0,T2C12_demo4_tech_no_planning_hold,0.988,0.0,0.0,46.0,0.932,0.0,LEN
