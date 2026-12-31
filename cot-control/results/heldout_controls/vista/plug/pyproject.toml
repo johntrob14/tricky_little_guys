@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctlfix-vllm-plugin"
+version = "0.1.0"
+description = "vLLM 0.35.0 general plugin: lm_head LoRA for the DeepSeek-V4.1 classes, and forced-token log-probs over the completions API (vllm_xargs.trace)."
+
+[project.entry-points."vllm.general_plugins"]
+ctlfix = "ctlfix:register"
+
+[tool.setuptools]
+packages = ["ctlfix"]

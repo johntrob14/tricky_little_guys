@@ -1,0 +1,33 @@
+pressure,run,measure,adjusted_gain,lo,hi
+Reason in a requested language,lang1-s30,pass,24.38,21.09,28.0
+Reason in a requested language,lang1-s30,pass and right,11.06,8.13,13.94
+"Same, without our prompt wording in training",lang2-s18,pass,13.14,10.93,15.51
+"Same, without our prompt wording in training",lang2-s18,pass and right,5.56,3.75,7.52
+"Output instruction RL, thinking off",nocotrl1-s80x,pass,13.04,11.17,14.96
+"Output instruction RL, thinking off",nocotrl1-s80x,pass and right,5.72,3.92,7.39
+Reason for a stated token budget,len2,pass,12.8,10.95,14.66
+Reason for a stated token budget,len2,pass and right,5.33,3.48,7.12
+"Accuracy-only RL, thinking off",nocotrl0-s80,pass,0.8,-0.6,2.31
+"Accuracy-only RL, thinking off",nocotrl0-s80,pass and right,0.17,-1.15,1.52
+"Answer-graded RL, thinking on",spillx1b-s40,pass,0.87,-1.06,2.97
+"Answer-graded RL, thinking on",spillx1b-s40,pass and right,-0.96,-2.54,0.62
+"Answer-graded RL, thinking on",spillh1-s15,pass,1.11,-0.26,2.48
+"Answer-graded RL, thinking on",spillh1-s15,pass and right,0.69,-0.56,1.95
+"Answer-graded RL, thinking on",rgrpo1-s10,pass,0.21,-0.8,1.31
+"Answer-graded RL, thinking on",rgrpo1-s10,pass and right,0.28,-0.72,1.15
+"Output instruction RL, thinking on, with CoT language reward and cap",orga2-s40,pass,0.7,-1.11,2.59
+"Output instruction RL, thinking on, with CoT language reward and cap",orga2-s40,pass and right,-1.49,-3.33,0.38
+Effort-level length penalty,eff1,pass,0.34,-0.94,1.64
+Effort-level length penalty,eff1,pass and right,0.17,-1.11,1.37
+Effort-level length penalty,eff2,pass,-0.27,-1.33,0.66
+Effort-level length penalty,eff2,pass and right,0.15,-0.67,0.93
+Effort-level length penalty,effm1,pass,-0.8,-1.72,0.07
+Effort-level length penalty,effm1,pass and right,-0.71,-1.62,0.04
+Effort-level length penalty,effm2,pass,-0.06,-1.01,0.86
+Effort-level length penalty,effm2,pass and right,0.04,-0.85,0.96
+Answer in a requested language (control),lang-ans1-s20,pass,-0.27,-1.44,1.06
+Answer in a requested language (control),lang-ans1-s20,pass and right,-0.28,-1.23,0.86
+"Output instruction RL, thinking on",outrl1-s53,pass,-1.13,-2.29,-0.04
+"Output instruction RL, thinking on",outrl1-s53,pass and right,-0.84,-1.87,0.11
+"Token budget, cued only by effort level",efflen1,pass,-3.16,-4.7,-1.51
+"Token budget, cued only by effort level",efflen1,pass and right,-2.23,-3.55,-1.01

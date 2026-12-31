@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+S=/tmp/claude-1000/-home-john/854fb32d-d4f9-5c5e-a9f4-adb84ea90dd3/scratchpad; cd $S/an; cat fam_$1_len.txt | cut -c1-150; grep -hE '^#.*pass$|8 untr' fam_$1_lc_?.txt | cut -c1-140; for w in a b; do grep -hE 'missing|^##|^8 untr|^codename|^hidden_step ' fam_$1_an_$w.txt | sed 's/ | [a-z0-9.-]*-base.*//;s/ | [^|]*-base [^|]*//g' | cut -c1-260; grep '8 untr' fam_$1_joint_$w.txt|cut -c1-200;  done

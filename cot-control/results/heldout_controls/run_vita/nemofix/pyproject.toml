@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nemofix-vllm-plugin"
+version = "0.1.0"
+description = "vLLM 0.32.0 general plugin: Marlin FP8 MoE tile padding for non-gated experts (Nemotron-3 Super FP8 on Ampere, TP=4)."
+
+[project.entry-points."vllm.general_plugins"]
+nemofix_marlin_fp8_nongated = "nemofix_vllm_plugin:register"

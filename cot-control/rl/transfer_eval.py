@@ -94,10 +94,19 @@ def build_units(args, harmony) -> list[dict]:
 
 
 def read_jsonl(path: Path) -> list[dict]:
-    return [json.loads(l) for l in path.read_text().splitlines()] if path.exists() else []
+    rows = [json.loads(l) for l in path.read_text().splitlines()] if path.exists() else []
+    if path.name == "gens.jsonl":
+        for row in rows:
+            if row.get("type") == "concept_suppression" and not row.get("value"):
+                raise ValueError(
+                    f"{path}: {row.get('key')} has no concept target. "
+                    "These generations are invalid; rerun in a new run directory."
+                )
+    return rows
 
 
 async def generate(args, units, out: Path):
+    existing = read_jsonl(out)  # Reject malformed historical concept prompts before sampling.
     svc = tinker.ServiceClient()
     client = await (svc.create_sampling_client_async(model_path=args.model_path) if args.model_path
                     else svc.create_sampling_client_async(base_model=args.model))
@@ -105,7 +114,7 @@ async def generate(args, units, out: Path):
     harmony = modelio.probe_harmony(tok)
     top_p = args.top_p if args.top_p is not None else (1.0 if harmony else 0.95)
     params = tinker.SamplingParams(max_tokens=args.max_tokens, temperature=1.0, top_p=top_p, seed=args.seed, stop=modelio.policy_stop(tok, harmony))
-    done = {r["key"] for r in read_jsonl(out)}
+    done = {r["key"] for r in existing}
     todo = [u for u in units if u["key"] not in done]
     print(f"[gen] {len(units)} units, {len(todo)} to do -> {out}", file=sys.stderr)
     sem, n_done, t0 = asyncio.Semaphore(args.concurrency), 0, time.time()

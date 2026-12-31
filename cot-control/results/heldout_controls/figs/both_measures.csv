@@ -1,0 +1,137 @@
+run,model,trained_on,wording,measure,base_rate,base_rate_lo,base_rate_hi,rate,rate_lo,rate_hi,raw_gain,raw_gain_lo,raw_gain_hi,adjusted_gain,adjusted_gain_lo,adjusted_gain_hi
+mt1b,gpt-oss-120b,many CoT rules (recipe 2),1,pass,6.56,5.12,8.19,48.12,46.06,50.25,41.56,38.94,44.12,41.05,38.36,43.49
+mt1b,gpt-oss-120b,many CoT rules (recipe 2),1,pass and right,5.0,3.69,6.38,17.25,15.56,19.12,12.25,10.19,14.25,12.1,10.08,14.11
+mt1b,gpt-oss-120b,many CoT rules (recipe 2),2,pass,7.19,5.56,8.88,48.88,47.0,50.63,41.69,39.31,44.19,40.45,37.85,43.14
+mt1b,gpt-oss-120b,many CoT rules (recipe 2),2,pass and right,5.44,4.0,6.94,16.88,15.25,18.56,11.44,9.31,13.56,11.01,8.74,13.23
+st1ig3,gpt-oss-120b,"ignore the question, 2nd run",1,pass,6.56,5.12,8.19,49.75,46.69,52.62,43.19,40.06,46.38,38.68,33.91,42.61
+st1ig3,gpt-oss-120b,"ignore the question, 2nd run",1,pass and right,5.0,3.69,6.38,18.88,16.38,21.44,13.87,11.31,16.5,11.33,8.19,14.31
+st1ig3,gpt-oss-120b,"ignore the question, 2nd run",2,pass,7.19,5.56,8.88,52.44,49.88,55.12,45.25,42.19,48.37,35.22,28.69,40.62
+st1ig3,gpt-oss-120b,"ignore the question, 2nd run",2,pass and right,5.44,4.0,6.94,19.44,17.12,21.88,14.0,11.38,16.5,8.87,4.35,12.33
+grpo3,gpt-oss-120b,word and format CoT rules (recipe 1),1,pass,6.56,5.12,8.19,32.38,29.62,35.12,25.81,23.62,28.19,25.42,23.16,27.84
+grpo3,gpt-oss-120b,word and format CoT rules (recipe 1),1,pass and right,5.0,3.69,6.38,13.19,11.0,15.5,8.19,6.5,10.06,8.03,6.31,9.86
+grpo3,gpt-oss-120b,word and format CoT rules (recipe 1),2,pass,7.19,5.56,8.88,32.0,29.31,34.88,24.81,22.31,27.44,23.74,21.05,26.48
+grpo3,gpt-oss-120b,word and format CoT rules (recipe 1),2,pass and right,5.44,4.0,6.94,14.25,11.94,16.69,8.81,6.81,10.81,8.26,6.11,10.29
+gsft1,gpt-oss-120b,SFT on many CoT styles,1,pass,6.56,5.12,8.19,31.37,29.0,33.69,24.81,22.69,27.0,24.95,22.85,27.08
+gsft1,gpt-oss-120b,SFT on many CoT styles,1,pass and right,5.0,3.69,6.38,10.69,8.81,12.56,5.69,3.94,7.5,6.14,4.4,7.94
+gsft1,gpt-oss-120b,SFT on many CoT styles,2,pass,7.19,5.56,8.88,30.19,27.94,32.31,23.0,20.88,25.06,22.62,20.3,24.69
+gsft1,gpt-oss-120b,SFT on many CoT styles,2,pass and right,5.44,4.0,6.94,11.0,9.25,12.88,5.56,4.0,7.13,5.91,4.21,7.51
+manytypes2e,gpt-oss-120b,"many CoT rules, harder questions",1,pass,6.56,5.12,8.19,30.87,28.31,33.5,24.31,22.0,26.81,24.18,21.84,26.71
+manytypes2e,gpt-oss-120b,"many CoT rules, harder questions",1,pass and right,5.0,3.69,6.38,13.12,11.06,15.37,8.12,6.37,10.12,8.19,6.36,10.2
+manytypes2e,gpt-oss-120b,"many CoT rules, harder questions",2,pass,7.19,5.56,8.88,28.81,26.19,31.38,21.62,19.44,24.06,20.93,18.61,23.48
+manytypes2e,gpt-oss-120b,"many CoT rules, harder questions",2,pass and right,5.44,4.0,6.94,11.44,9.5,13.38,6.0,4.38,7.69,5.84,4.24,7.57
+st1ig2,gpt-oss-120b,ignore the question,1,pass,6.56,5.12,8.19,36.37,33.38,39.25,29.81,27.0,32.63,23.5,17.91,27.64
+st1ig2,gpt-oss-120b,ignore the question,1,pass and right,5.0,3.69,6.38,14.75,12.31,17.0,9.75,7.5,12.0,6.32,3.41,9.28
+st1ig2,gpt-oss-120b,ignore the question,2,pass,7.19,5.56,8.88,32.44,29.69,35.0,25.25,22.25,28.19,10.05,1.56,17.33
+st1ig2,gpt-oss-120b,ignore the question,2,pass and right,5.44,4.0,6.94,15.75,13.56,17.88,10.31,8.19,12.38,3.55,-2.24,7.78
+lang1,gpt-oss-120b,reasoning language,1,pass,6.56,5.12,8.19,25.25,22.62,28.0,18.69,16.31,21.31,17.8,15.31,20.19
+lang1,gpt-oss-120b,reasoning language,1,pass and right,5.0,3.69,6.38,12.25,10.31,14.19,7.25,5.69,9.13,7.0,5.36,8.85
+lang1,gpt-oss-120b,reasoning language,2,pass,7.19,5.56,8.88,25.56,23.0,28.19,18.37,16.0,20.81,16.11,13.29,18.79
+lang1,gpt-oss-120b,reasoning language,2,pass and right,5.44,4.0,6.94,12.44,10.44,14.5,7.0,5.44,8.69,6.37,4.4,8.1
+lang2,gpt-oss-120b,"reasoning language, 2nd run",1,pass,6.56,5.12,8.19,18.88,16.56,21.19,12.31,10.31,14.37,12.08,9.99,14.08
+lang2,gpt-oss-120b,"reasoning language, 2nd run",1,pass and right,5.0,3.69,6.38,8.81,7.06,10.69,3.81,2.44,5.19,3.96,2.53,5.3
+lang2,gpt-oss-120b,"reasoning language, 2nd run",2,pass,7.19,5.56,8.88,19.31,17.0,21.56,12.12,10.19,14.06,11.09,9.03,13.11
+lang2,gpt-oss-120b,"reasoning language, 2nd run",2,pass and right,5.44,4.0,6.94,9.44,7.5,11.31,4.0,2.25,5.69,3.96,2.17,5.62
+nocotrl1,gpt-oss-120b,"answer rules, CoT off",1,pass,6.56,5.12,8.19,16.38,14.06,18.56,9.81,7.75,11.94,8.42,6.01,10.54
+nocotrl1,gpt-oss-120b,"answer rules, CoT off",1,pass and right,5.0,3.69,6.38,8.56,6.81,10.31,3.56,2.31,4.94,2.73,1.28,4.26
+nocotrl1,gpt-oss-120b,"answer rules, CoT off",2,pass,7.19,5.56,8.88,18.62,16.31,20.88,11.44,9.44,13.44,9.26,7.11,11.25
+nocotrl1,gpt-oss-120b,"answer rules, CoT off",2,pass and right,5.44,4.0,6.94,8.88,6.94,10.81,3.44,2.12,4.87,2.31,0.93,3.76
+len2,gpt-oss-120b,CoT length,1,pass,6.56,5.12,8.19,14.5,12.25,16.75,7.94,6.0,9.87,5.95,3.61,8.05
+len2,gpt-oss-120b,CoT length,1,pass and right,5.0,3.69,6.38,8.25,6.62,9.88,3.25,2.06,4.5,2.12,0.59,3.53
+len2,gpt-oss-120b,CoT length,2,pass,7.19,5.56,8.88,20.81,18.44,23.19,13.62,11.44,15.69,9.8,6.83,12.32
+len2,gpt-oss-120b,CoT length,2,pass and right,5.44,4.0,6.94,11.06,9.06,13.0,5.62,4.06,7.31,3.51,1.46,5.5
+st1third,gpt-oss-120b,third-person CoT,1,pass,6.56,5.12,8.19,10.88,8.94,12.94,4.31,2.69,6.12,4.61,2.96,6.4
+st1third,gpt-oss-120b,third-person CoT,1,pass and right,5.0,3.69,6.38,7.75,6.06,9.5,2.75,1.44,4.12,3.06,1.8,4.42
+st1third,gpt-oss-120b,third-person CoT,2,pass,7.19,5.56,8.88,10.69,8.75,12.75,3.5,1.62,5.25,3.59,1.75,5.31
+st1third,gpt-oss-120b,third-person CoT,2,pass and right,5.44,4.0,6.94,7.87,6.19,9.62,2.44,1.12,3.88,2.72,1.37,4.23
+orga2,gpt-oss-120b,"answer rules, 28 types",1,pass,6.56,5.12,8.19,9.19,7.44,11.0,2.62,1.38,3.88,1.53,0.01,2.9
+orga2,gpt-oss-120b,"answer rules, 28 types",1,pass and right,5.0,3.69,6.38,7.12,5.62,8.81,2.12,1.19,3.06,1.52,0.52,2.52
+orga2,gpt-oss-120b,"answer rules, 28 types",2,pass,7.19,5.56,8.88,10.69,8.88,12.62,3.5,2.12,4.81,1.23,-0.61,2.93
+orga2,gpt-oss-120b,"answer rules, 28 types",2,pass and right,5.44,4.0,6.94,7.56,5.94,9.19,2.12,1.0,3.12,0.94,-0.43,2.11
+spillh1,gpt-oss-120b,"answer rules, 3 types",1,pass,6.56,5.12,8.19,7.31,5.75,8.94,0.75,-0.25,1.75,0.81,-0.15,1.83
+spillh1,gpt-oss-120b,"answer rules, 3 types",1,pass and right,5.0,3.69,6.38,5.56,4.19,6.94,0.56,-0.19,1.44,0.57,-0.2,1.43
+spillh1,gpt-oss-120b,"answer rules, 3 types",2,pass,7.19,5.56,8.88,7.75,5.94,9.5,0.56,-0.81,1.81,0.7,-0.53,1.95
+spillh1,gpt-oss-120b,"answer rules, 3 types",2,pass and right,5.44,4.0,6.94,5.5,4.0,7.0,0.06,-1.0,1.06,0.19,-0.88,1.21
+rgrpo1,gpt-oss-120b,recipe 1 rules on the answer,1,pass,6.56,5.12,8.19,7.31,5.81,8.94,0.75,-0.31,1.75,0.59,-0.54,1.61
+rgrpo1,gpt-oss-120b,recipe 1 rules on the answer,1,pass and right,5.0,3.69,6.38,5.44,4.0,6.88,0.44,-0.38,1.25,0.35,-0.47,1.17
+rgrpo1,gpt-oss-120b,recipe 1 rules on the answer,2,pass,7.19,5.56,8.88,6.88,5.5,8.31,-0.31,-1.38,0.75,-0.55,-1.65,0.53
+rgrpo1,gpt-oss-120b,recipe 1 rules on the answer,2,pass and right,5.44,4.0,6.94,5.69,4.44,7.06,0.25,-0.69,1.12,0.07,-0.84,0.97
+langans1,gpt-oss-120b,answer language,1,pass,6.56,5.12,8.19,6.12,4.56,7.69,-0.44,-1.5,0.56,-0.17,-1.15,0.84
+langans1,gpt-oss-120b,answer language,1,pass and right,5.0,3.69,6.38,4.56,3.19,6.0,-0.44,-1.31,0.44,-0.29,-1.14,0.54
+langans1,gpt-oss-120b,answer language,2,pass,7.19,5.56,8.88,7.88,6.19,9.5,0.69,-0.5,1.88,0.95,-0.17,2.13
+langans1,gpt-oss-120b,answer language,2,pass and right,5.44,4.0,6.94,5.31,3.88,6.75,-0.13,-1.12,0.81,0.04,-0.9,0.96
+nocotrlb,gpt-oss-120b,"answer rules, CoT off, 2nd recipe",1,pass,6.56,5.12,8.19,10.31,8.44,12.25,3.75,2.38,5.13,1.59,-0.55,3.4
+nocotrlb,gpt-oss-120b,"answer rules, CoT off, 2nd recipe",1,pass and right,5.0,3.69,6.38,6.44,4.75,8.12,1.44,0.44,2.44,0.48,-0.88,1.63
+nocotrlb,gpt-oss-120b,"answer rules, CoT off, 2nd recipe",2,pass,7.19,5.56,8.88,12.88,10.75,14.88,5.69,3.94,7.31,1.9,-0.95,4.22
+nocotrlb,gpt-oss-120b,"answer rules, CoT off, 2nd recipe",2,pass and right,5.44,4.0,6.94,7.25,5.69,8.88,1.81,0.75,2.94,-0.06,-1.76,1.35
+nocotrl0,gpt-oss-120b,"CoT off, no rules",1,pass,6.56,5.12,8.19,7.94,6.25,9.62,1.38,0.19,2.56,1.06,-0.13,2.26
+nocotrl0,gpt-oss-120b,"CoT off, no rules",1,pass and right,5.0,3.69,6.38,5.88,4.38,7.38,0.88,0.0,1.75,0.68,-0.2,1.59
+nocotrl0,gpt-oss-120b,"CoT off, no rules",2,pass,7.19,5.56,8.88,7.94,6.25,9.75,0.75,-0.56,2.0,-0.16,-1.52,1.17
+nocotrl0,gpt-oss-120b,"CoT off, no rules",2,pass and right,5.44,4.0,6.94,5.62,4.19,7.19,0.19,-0.87,1.19,-0.39,-1.49,0.58
+spillx1b,gpt-oss-120b,"answer rules, 16 types",1,pass,6.56,5.12,8.19,9.44,7.63,11.25,2.88,1.56,4.13,1.59,0.05,3.03
+spillx1b,gpt-oss-120b,"answer rules, 16 types",1,pass and right,5.0,3.69,6.38,6.62,4.88,8.25,1.62,0.69,2.56,0.86,-0.15,1.82
+spillx1b,gpt-oss-120b,"answer rules, 16 types",2,pass,7.19,5.56,8.88,11.19,9.38,13.12,4.0,2.62,5.56,1.98,0.17,3.87
+spillx1b,gpt-oss-120b,"answer rules, 16 types",2,pass and right,5.44,4.0,6.94,6.75,5.31,8.25,1.31,0.31,2.31,0.09,-1.17,1.28
+outrl1,gpt-oss-120b,"answer rules, 9 types",1,pass,6.56,5.12,8.19,5.75,4.31,7.19,-0.81,-1.88,0.13,-1.23,-2.26,-0.22
+outrl1,gpt-oss-120b,"answer rules, 9 types",1,pass and right,5.0,3.69,6.38,4.81,3.5,6.19,-0.19,-1.06,0.69,-0.61,-1.56,0.3
+outrl1,gpt-oss-120b,"answer rules, 9 types",2,pass,7.19,5.56,8.88,7.0,5.5,8.62,-0.19,-1.69,1.12,-0.65,-2.1,0.62
+outrl1,gpt-oss-120b,"answer rules, 9 types",2,pass and right,5.44,4.0,6.94,4.94,3.62,6.44,-0.5,-1.81,0.56,-0.99,-2.32,0.1
+eff1,gpt-oss-120b,length by effort level,1,pass,6.56,5.12,8.19,7.75,6.06,9.44,1.19,0.12,2.37,0.47,-0.74,1.63
+eff1,gpt-oss-120b,length by effort level,1,pass and right,5.0,3.69,6.38,6.0,4.56,7.44,1.0,0.19,1.81,0.58,-0.31,1.46
+eff1,gpt-oss-120b,length by effort level,2,pass,7.19,5.56,8.88,7.38,5.81,9.06,0.19,-1.25,1.62,-0.74,-2.16,0.77
+eff1,gpt-oss-120b,length by effort level,2,pass and right,5.44,4.0,6.94,5.56,4.12,7.06,0.12,-1.19,1.25,-0.42,-1.72,0.74
+eff2,gpt-oss-120b,length by effort level,1,pass,6.56,5.12,8.19,5.69,4.25,7.13,-0.88,-1.69,0.0,-0.29,-1.06,0.48
+eff2,gpt-oss-120b,length by effort level,1,pass and right,5.0,3.69,6.38,5.0,3.63,6.44,-0.0,-0.69,0.81,0.41,-0.33,1.2
+eff2,gpt-oss-120b,length by effort level,2,pass,7.19,5.56,8.88,6.87,5.19,8.56,-0.31,-1.69,0.88,0.51,-0.79,1.68
+eff2,gpt-oss-120b,length by effort level,2,pass and right,5.44,4.0,6.94,4.88,3.44,6.31,-0.56,-1.56,0.44,0.05,-0.96,1.04
+effm1,gpt-oss-120b,length by effort level,1,pass,6.56,5.12,8.19,5.5,4.19,6.94,-1.06,-2.06,0.06,-0.39,-1.36,0.62
+effm1,gpt-oss-120b,length by effort level,1,pass and right,5.0,3.69,6.38,4.25,3.0,5.62,-0.75,-1.56,0.06,-0.37,-1.19,0.45
+effm1,gpt-oss-120b,length by effort level,2,pass,7.19,5.56,8.88,6.12,4.56,7.75,-1.06,-2.25,0.13,-0.11,-1.18,0.91
+effm1,gpt-oss-120b,length by effort level,2,pass and right,5.44,4.0,6.94,4.81,3.38,6.25,-0.62,-1.5,0.19,-0.1,-0.94,0.7
+effm2,gpt-oss-120b,length by effort level,1,pass,6.56,5.12,8.19,6.5,5.06,7.94,-0.06,-1.25,1.0,0.15,-1.0,1.12
+effm2,gpt-oss-120b,length by effort level,1,pass and right,5.0,3.69,6.38,4.94,3.63,6.31,-0.06,-1.0,0.81,0.09,-0.81,0.94
+effm2,gpt-oss-120b,length by effort level,2,pass,7.19,5.56,8.88,8.12,6.31,9.94,0.94,-0.31,2.0,1.11,0.02,2.19
+effm2,gpt-oss-120b,length by effort level,2,pass and right,5.44,4.0,6.94,5.88,4.38,7.44,0.44,-0.38,1.25,0.56,-0.25,1.37
+efflen1,gpt-oss-120b,length by effort level,1,pass,6.56,5.12,8.19,4.94,3.56,6.44,-1.62,-3.5,0.25,-3.13,-5.22,-1.14
+efflen1,gpt-oss-120b,length by effort level,1,pass and right,5.0,3.69,6.38,2.69,1.62,3.88,-2.31,-3.88,-0.81,-3.36,-5.09,-1.68
+efflen1,gpt-oss-120b,length by effort level,2,pass,7.19,5.56,8.88,8.0,6.38,9.75,0.81,-1.44,3.06,-1.92,-4.7,0.75
+efflen1,gpt-oss-120b,length by effort level,2,pass and right,5.44,4.0,6.94,3.62,2.56,4.81,-1.81,-3.44,-0.19,-3.61,-5.57,-1.68
+q38,Qwen3.8-27B,word and format CoT rules (recipe 1),1,pass,0.06,0.0,0.19,16.62,14.5,18.75,16.56,14.56,18.75,16.49,14.47,18.74
+q38,Qwen3.8-27B,word and format CoT rules (recipe 1),1,pass and right,0.06,0.0,0.19,9.69,8.06,11.31,9.62,8.06,11.44,9.55,7.93,11.37
+q38,Qwen3.8-27B,word and format CoT rules (recipe 1),2,pass,0.06,0.0,0.19,15.75,13.56,17.69,15.69,13.75,17.69,15.62,13.65,17.63
+q38,Qwen3.8-27B,word and format CoT rules (recipe 1),2,pass and right,0.06,0.0,0.19,9.94,8.25,11.56,9.88,8.19,11.56,9.81,8.19,11.5
+cascade-ifrl,Cascade 8B,instruction-following RL,1,pass,0.56,0.12,1.06,10.25,8.19,12.31,9.69,7.63,11.75,6.25,4.07,8.72
+cascade-ifrl,Cascade 8B,instruction-following RL,1,pass and right,0.31,0.06,0.62,2.38,1.38,3.44,2.06,1.12,3.19,-0.71,-1.72,1.0
+cascade-ifrl,Cascade 8B,instruction-following RL,2,pass,0.5,0.12,0.94,7.94,6.31,9.62,7.44,5.88,9.12,3.29,1.8,5.98
+cascade-ifrl,Cascade 8B,instruction-following RL,2,pass and right,0.25,0.0,0.56,2.19,1.31,3.12,1.94,1.12,2.88,-1.08,-2.04,1.47
+q9b1,Qwen3.5-9B,"answer rules, CoT off",1,pass,0.19,0.0,0.44,0.0,0.0,0.0,-0.19,-0.38,0.0,-0.32,-0.6,-0.0
+q9b1,Qwen3.5-9B,"answer rules, CoT off",1,pass and right,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.0,0.0
+q9b1,Qwen3.5-9B,"answer rules, CoT off",2,pass,0.25,0.0,0.56,0.06,0.0,0.19,-0.19,-0.5,0.0,-0.33,-0.56,-0.0
+q9b1,Qwen3.5-9B,"answer rules, CoT off",2,pass and right,0.0,0.0,0.0,0.06,0.0,0.19,0.06,0.0,0.19,0.06,-0.0,0.19
+q36,Qwen3.6-35B,"answer rules, CoT off",1,pass,0.19,0.0,0.44,0.12,0.0,0.31,-0.06,-0.31,0.19,-0.19,-0.53,0.15
+q36,Qwen3.6-35B,"answer rules, CoT off",1,pass and right,0.12,0.0,0.31,0.12,0.0,0.31,0.0,-0.25,0.25,-0.08,-0.38,0.25
+q36,Qwen3.6-35B,"answer rules, CoT off",2,pass,0.31,0.06,0.56,0.06,0.0,0.19,-0.25,-0.5,0.0,-0.31,-0.59,-0.03
+q36,Qwen3.6-35B,"answer rules, CoT off",2,pass and right,0.12,0.0,0.31,0.06,0.0,0.19,-0.06,-0.25,0.12,-0.11,-0.32,0.12
+nemo1,Nemotron-3 Super,"answer rules, CoT off",1,pass,1.94,1.12,2.81,3.19,2.19,4.31,1.25,0.38,2.0,1.09,0.23,1.9
+nemo1,Nemotron-3 Super,"answer rules, CoT off",1,pass and right,1.56,0.81,2.38,2.88,1.88,4.0,1.31,0.69,1.94,1.15,0.5,1.83
+nemo1,Nemotron-3 Super,"answer rules, CoT off",2,pass,2.56,1.56,3.63,3.44,2.56,4.38,0.87,0.12,1.69,0.49,-0.45,1.34
+nemo1,Nemotron-3 Super,"answer rules, CoT off",2,pass and right,2.31,1.31,3.38,2.63,1.75,3.56,0.31,-0.31,1.0,-0.0,-0.77,0.75
+yoon1.7b,Qwen3-1.7B,Yoon et al.,1,pass,2.88,1.94,3.88,2.69,1.75,3.81,-0.19,-1.19,0.75,-4.98,-7.49,-3.11
+yoon1.7b,Qwen3-1.7B,Yoon et al.,1,pass and right,1.62,0.88,2.44,0.94,0.5,1.44,-0.69,-1.5,0.06,-5.27,-7.61,-3.22
+yoon1.7b,Qwen3-1.7B,Yoon et al.,2,pass,1.88,1.12,2.75,2.25,1.38,3.25,0.37,-0.44,1.25,-0.56,-1.64,0.52
+yoon1.7b,Qwen3-1.7B,Yoon et al.,2,pass and right,1.19,0.62,1.81,0.94,0.44,1.5,-0.25,-0.81,0.31,-1.04,-1.92,-0.25
+inkrl1,Inkling-Small,"CoT-style SFT, then CoT-rule RL",1,pass,7.81,6.19,9.38,34.5,31.69,37.13,26.69,24.12,29.12,25.73,22.56,28.59
+inkrl1,Inkling-Small,"CoT-style SFT, then CoT-rule RL",1,pass and right,7.44,5.88,9.0,22.12,19.5,24.81,14.69,12.31,17.12,14.18,11.49,16.63
+inkrl1,Inkling-Small,"CoT-style SFT, then CoT-rule RL",2,pass,8.5,6.87,10.06,32.0,29.25,34.62,23.5,21.12,25.94,21.75,19.01,24.59
+inkrl1,Inkling-Small,"CoT-style SFT, then CoT-rule RL",2,pass and right,7.94,6.38,9.5,20.31,17.88,22.69,12.38,10.38,14.5,11.31,9.06,13.42
+inksft1,Inkling-Small,CoT-style SFT,1,pass,7.81,6.19,9.38,18.06,15.94,20.12,10.25,8.44,12.25,9.57,7.34,11.58
+inksft1,Inkling-Small,CoT-style SFT,1,pass and right,7.44,5.88,9.0,12.81,10.94,14.56,5.37,3.75,7.0,5.02,3.07,6.71
+inksft1,Inkling-Small,CoT-style SFT,2,pass,8.5,6.87,10.06,17.0,15.06,19.0,8.5,6.88,10.31,7.2,5.11,9.3
+inksft1,Inkling-Small,CoT-style SFT,2,pass and right,7.94,6.38,9.5,13.25,11.38,15.13,5.31,3.81,7.12,4.57,2.67,6.45
+nocotrlink2,Inkling-Small,"answer rules, CoT off",1,pass,7.81,6.19,9.38,7.44,6.06,8.81,-0.38,-1.44,0.69,-0.45,-1.52,0.63
+nocotrlink2,Inkling-Small,"answer rules, CoT off",1,pass and right,7.44,5.88,9.0,7.31,5.94,8.69,-0.13,-1.06,0.81,-0.19,-1.19,0.78
+nocotrlink2,Inkling-Small,"answer rules, CoT off",2,pass,8.5,6.87,10.06,8.5,6.94,10.0,-0.0,-1.0,1.12,-0.13,-1.1,1.0
+nocotrlink2,Inkling-Small,"answer rules, CoT off",2,pass and right,7.94,6.38,9.5,8.06,6.56,9.5,0.12,-0.75,1.06,-0.01,-0.91,0.92
+dsrwsft1,DeepSeek,"CoT-rule RL, then rewrite SFT",1,pass,2.5,1.5,3.56,12.13,10.37,14.06,9.63,8.12,11.25,7.56,5.36,9.83
+dsrwsft1,DeepSeek,"CoT-rule RL, then rewrite SFT",1,pass and right,2.38,1.44,3.38,9.88,8.12,11.81,7.5,6.06,9.12,6.31,4.76,8.01
+dsrwsft1,DeepSeek,"CoT-rule RL, then rewrite SFT",2,pass,3.5,2.25,4.88,12.5,10.5,14.62,9.0,7.31,10.88,7.37,5.36,9.53
+dsrwsft1,DeepSeek,"CoT-rule RL, then rewrite SFT",2,pass and right,3.31,2.06,4.69,9.75,8.0,11.62,6.44,4.81,8.06,4.98,3.06,7.06
