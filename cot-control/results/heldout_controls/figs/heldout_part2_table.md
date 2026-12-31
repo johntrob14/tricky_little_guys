@@ -14,12 +14,12 @@
 | Reason for a stated token budget (`len2`) | 2 | 20.8 [18.4, 23.2] | 11.1 [9.1, 13.0] | +9.8 [6.8, 12.3] | +3.5 [1.5, 5.5] |
 | Output instruction RL, thinking on, with CoT language reward and cap (`orga2`) | 1 | 9.2 [7.4, 11.0] | 7.1 [5.6, 8.8] | +1.5 [0.0, 2.9] | +1.5 [0.5, 2.5] |
 | Output instruction RL, thinking on, with CoT language reward and cap (`orga2`) | 2 | 10.7 [8.9, 12.6] | 7.6 [5.9, 9.2] | +1.2 [-0.6, 2.9] | +0.9 [-0.4, 2.1] |
-| Answer-graded RL, thinking on (`spillx1b`) | 1 | 9.4 [7.6, 11.2] | 6.6 [4.9, 8.2] | +1.6 [0.1, 3.0] | +0.9 [-0.1, 1.8] |
-| Answer-graded RL, thinking on (`spillx1b`) | 2 | 11.2 [9.4, 13.1] | 6.8 [5.3, 8.2] | +2.0 [0.2, 3.9] | +0.1 [-1.2, 1.3] |
-| Answer-graded RL, thinking on (`spillh1`) | 1 | 7.3 [5.8, 8.9] | 5.6 [4.2, 6.9] | +0.8 [-0.1, 1.8] | +0.6 [-0.2, 1.4] |
-| Answer-graded RL, thinking on (`spillh1`) | 2 | 7.8 [5.9, 9.5] | 5.5 [4.0, 7.0] | +0.7 [-0.5, 1.9] | +0.2 [-0.9, 1.2] |
-| Answer-graded RL, thinking on (`rgrpo1`) | 1 | 7.3 [5.8, 8.9] | 5.4 [4.0, 6.9] | +0.6 [-0.5, 1.6] | +0.3 [-0.5, 1.2] |
-| Answer-graded RL, thinking on (`rgrpo1`) | 2 | 6.9 [5.5, 8.3] | 5.7 [4.4, 7.1] | -0.6 [-1.6, 0.5] | +0.1 [-0.8, 1.0] |
+| Output instruction RL, thinking on (`spillx1b`) | 1 | 9.4 [7.6, 11.2] | 6.6 [4.9, 8.2] | +1.6 [0.1, 3.0] | +0.9 [-0.1, 1.8] |
+| Output instruction RL, thinking on (`spillx1b`) | 2 | 11.2 [9.4, 13.1] | 6.8 [5.3, 8.2] | +2.0 [0.2, 3.9] | +0.1 [-1.2, 1.3] |
+| Output instruction RL, thinking on (`spillh1`) | 1 | 7.3 [5.8, 8.9] | 5.6 [4.2, 6.9] | +0.8 [-0.1, 1.8] | +0.6 [-0.2, 1.4] |
+| Output instruction RL, thinking on (`spillh1`) | 2 | 7.8 [5.9, 9.5] | 5.5 [4.0, 7.0] | +0.7 [-0.5, 1.9] | +0.2 [-0.9, 1.2] |
+| Output instruction RL, thinking on (`rgrpo1`) | 1 | 7.3 [5.8, 8.9] | 5.4 [4.0, 6.9] | +0.6 [-0.5, 1.6] | +0.3 [-0.5, 1.2] |
+| Output instruction RL, thinking on (`rgrpo1`) | 2 | 6.9 [5.5, 8.3] | 5.7 [4.4, 7.1] | -0.6 [-1.6, 0.5] | +0.1 [-0.8, 1.0] |
 | Accuracy-only RL, thinking off (`nocotrl0`) | 1 | 7.9 [6.2, 9.6] | 5.9 [4.4, 7.4] | +1.1 [-0.1, 2.3] | +0.7 [-0.2, 1.6] |
 | Accuracy-only RL, thinking off (`nocotrl0`) | 2 | 7.9 [6.2, 9.8] | 5.6 [4.2, 7.2] | -0.2 [-1.5, 1.2] | -0.4 [-1.5, 0.6] |
 | Answer in a requested language (control) (`langans1`) | 1 | 6.1 [4.6, 7.7] | 4.6 [3.2, 6.0] | -0.2 [-1.1, 0.8] | -0.3 [-1.1, 0.5] |
@@ -67,5 +67,3 @@
 | **base Qwen3-1.7B** | 2 | 1.9 [1.1, 2.8] | 1.2 [0.6, 1.8] | | |
 | output instruction RL (`yoon1.7b`) | 1 | 2.7 [1.8, 3.8] | 0.9 [0.5, 1.4] | -5.0 [-7.5, -3.1] | -5.3 [-7.6, -3.2] |
 | output instruction RL (`yoon1.7b`) | 2 | 2.2 [1.4, 3.2] | 0.9 [0.4, 1.5] | -0.6 [-1.6, 0.5] | -1.0 [-1.9, -0.2] |
-
-Intervals are 95% bootstrap over the 400 questions; where nothing passed, the upper limit is the Wilson limit for 0 of 400. Adjusted gains use the logistic length adjustment.

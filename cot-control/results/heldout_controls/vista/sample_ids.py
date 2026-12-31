@@ -18,7 +18,7 @@ async def sample(model,reqs,out,conc,limit=None):
     done={(x['id'],x['arm'],x['k']) for x in map(json.loads,open(out))} if os.path.exists(out) else set(); J=[j for j in J if (j['id'],j['arm'],j['k']) not in done][:limit]; f=open(out,'a'); sem=asyncio.Semaphore(conc); n=[0,0]; t0=time.time()
     async with sess() as s:
         async def one(j):
-            async with sem: c=await post(s,dict(model=model,prompt=j['ids'],max_tokens=24000,temperature=1.0,top_p=1.0,top_k=-1,seed=j['seed'],stop_token_ids=stop,skip_special_tokens=False,return_token_ids=True))
+            async with sem: c=await post(s,dict(model=model,prompt=j['ids'],max_tokens=j.get('max_tokens',24000),temperature=1.0,top_p=1.0,top_k=-1,seed=j['seed'],stop_token_ids=stop,skip_special_tokens=False,return_token_ids=True))
             f.write(json.dumps({k:j[k] for k in('id','type','arm','k')}|dict(model=model,finish=c['finish_reason'],ids=c['token_ids']))+'\n'); f.flush(); n[0]+=1; n[1]+=len(c['token_ids'])
             if n[0]%250==0: print(model,os.path.basename(reqs),n[0],'of',len(J),f'{n[1]/(time.time()-t0):.0f} tok/s',flush=True)
         await asyncio.gather(*map(one,J))

@@ -7,7 +7,7 @@ plt.rcParams.update({'font.family':['Inter Variable','DejaVu Sans'],'svg.fonttyp
 INK,MUTED,GRID,ORANGE='#1f2328','#6b7280','#e5e7eb','#d98200'
 D={(r['run'],r['measure']):[float(r[k]) for k in('adj','adj_lo','adj_hi')] for r in csv.DictReader(open(os.path.expanduser('~/claude-box/ignore_question_540_logistic.csv'))) if r['items']=='540'}
 ROWS=[('Reason in a requested language',['lang1-s30'],INK),('Same, without our prompt\nwording in training',['lang2-s18'],INK),('Output instruction RL, thinking off',['nocotrl1-s80x'],ORANGE),('Reason for a stated token budget',['len2'],INK),
-('Output instruction RL, thinking on,\nwith CoT language reward and cap',['orga2-s40'],ORANGE),('Answer-graded RL, thinking on',['spillx1b-s40','spillh1-s15','rgrpo1-s10'],MUTED),('Accuracy-only RL, thinking off',['nocotrl0-s80'],MUTED),
+('Output instruction RL, thinking on,\nwith CoT language reward and cap',['orga2-s40'],ORANGE),('Output instruction RL, thinking on',['spillx1b-s40','spillh1-s15','rgrpo1-s10'],MUTED),('Accuracy-only RL, thinking off',['nocotrl0-s80'],MUTED),
 ('Answer in a requested language\n(control)',['lang-ans1-s20'],MUTED),('Effort-level length penalty',['eff1','eff2','effm1','effm2'],INK),('Output instruction RL, thinking on',['outrl1-s53'],ORANGE),('Token budget, cued only\nby effort level',['efflen1'],INK)]
 ROWS.sort(key=lambda r:-np.mean([D[m,'pass'][0] for m in r[1]]))
 def t(v): s=f'{v:+.0f}'; return '0' if s in('+0','-0') else s.replace('-','−')

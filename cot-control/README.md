@@ -3,8 +3,12 @@
 CoT-Control (Chen et al., [YuehHanChen/CoTControl](https://github.com/YuehHanChen/CoTControl)) experiments: can a model obey instructions
 about the style or content of its own reasoning trace?
 
+**Coming from the CoT control post?** [`rl/README.md`](rl/README.md) has the training recipes: [output instruction RL with thinking off](rl/README.md#output-instruction-rl-thinking-off) and [gpt-oss recipe 1](rl/README.md#gpt-oss-recipe-1), with their code, settings, data, logs and weights. The figures are in [`results/post_figs/`](results/post_figs).
+
 | path | contents |
 | --- | --- |
+| `rl/` | Training on Tinker: the GRPO scripts, data and evaluations. See [`rl/README.md`](rl/README.md). |
+| `results/heldout_controls/` | The custom CoT control test set: items, graders, judge prompts, results and figures. |
 | `grading/` | The CoT-Control prompts, item draws, CoT extraction, graders, judges and analysis tables (package `cotswitch`), from [johntrob14/cot-control-latent](https://github.com/johntrob14/cot-control-latent) `main` at `2a31131` with the SWITCH experiments removed. See [`grading/README.md`](grading/README.md). |
 | `tinker-runner/` | Tinker runner and judge backend for Neel Nanda's Astra variant (108 items: 9 constraints x 3 datasets x 4). History from the local `cot-control-deepseek` repo. Its README has every run, the exact commands, verification notes and caveats. |
 | `results/tinker-runs/` | Raw generations, grades, judgments and analysis tables for every Tinker run (copied from `~/code/results/cot-control-deepseek` on zeus). |
