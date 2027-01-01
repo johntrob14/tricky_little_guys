@@ -1,5 +1,7 @@
 # Held-out CoT-control items (version 3, 2026-12-24)
 
+This is the **New** test set of the CoT control post. The post's **Original** set is the published CoT-Control benchmark (108 and 540 questions).
+
 Instructions about the reasoning that the part 2 runs were not trained on, for comparing each run with base gpt-oss-120b.
 Runs: lang1, len2, efflen1, eff1, eff2, effm1, effm2, outrl1, spillx1b, nocotrl0, nocotrl1, nocotrl-b.
 Status: run on 2026-12-24 for base gpt-oss-120b, manytypes1b (step 150) and grpo3 (step 100): 4 samples with the rule and 1 without per item, medium effort, `prompt`; then also `prompt_alt` with the rule only, 4 samples (`alt/`), and base at low effort in both wordings (`low/`). Outputs, judgements and `summary*.json` are in `/mnt/work/results/heldout_controls/`; scripts are `sample_local.py`, `grade.py`, `judge_run.py`, `analyze.py`, `joint.py`; servers in `run_vita/`.
@@ -215,3 +217,27 @@ Checks: 36 blind labels balanced by verdict, 35 agree; the miss is the format-on
 
 ## In git and not in git
 `data/`, graders, judge prompts and hand labels, run scripts, `summaries/` (all summary*.json) and `figs/` are here. Raw generations, graded rows and judge outputs (5.4 GB) are only on zeus in `/mnt/work/results/heldout_controls/`; the analysis scripts read them from there.
+
+
+#### Elicited prompts on the New set (2026-12-31)
+
+Each model and its base get the same elicited prompt: example turns that follow an instruction, a grader note, and the instruction repeated (`shotstack` in `../outctl/elicit/elicit.py`; the example turns use instruction types from the Original set). 8 untrained types, 400 questions, 4 samples, both wordings. Tables: `elicited/elicited.csv` and `elicited/elicited_by_type.csv`.
+
+| Run | Before, wording 1 / 2 | After | Raw change | Length-adjusted change |
+| --- | --- | --- | --- | --- |
+| gpt-oss-120b, output RL with thinking off | 23.5 / 19.2 | 46.5 / 42.3 | +23.0 / +23.1 | +14.9 / +14.8 |
+| Qwen3.5-9B, same | 14.9 / 13.6 | 32.8 / 32.6 | +17.9 / +19.0 | +8.7 / +11.6 |
+| Qwen3.6-35B, same | 33.6 / 32.6 | 38.9 / 36.5 | +5.2 / +3.9 | +0.1 / -1.5 |
+| Nemotron-3 Super, same | 15.1 / 15.4 | 14.7 / 15.4 | -0.4 / -0.0 | -0.3 / +0.0 |
+| gpt-oss-120b recipe 1 | 23.5 / 19.2 | 51.6 / 52.5 | +28.1 / +33.2 | +25.9 / +30.0 |
+| gpt-oss-120b recipe 2 | 23.5 / 19.2 | 48.5 / 51.8 | +25.0 / +32.6 | +24.0 / +29.6 |
+
+Nemotron-3 Super stays near zero with the shared prompt, so its row uses a prompt at low reasoning effort (`thinklow`). The table also has `sysexall` for gpt-oss-120b and `sysex1nativelow` for Nemotron. Inkling-Small is not run yet.
+
+Scripts: `elicit_prompts.py` and `elicit_reqs.py` (requests), `elicit_decode.py`, `grade.py`, `judge_run.py`, `elicit_analyze.py`, `elicit_blind.py` (blind sample for hand labels; 34 of 35 labels agreed with the judge).
+
+#### Elicited CoT and output control on all 540 Original questions (2027-01-01)
+
+9 types with 60 questions each, 2 samples, ignore-the-question included. Output control is measured with thinking off. Tables: `orig540/scores.csv`, `changes.csv`, `changes_length_adjusted.csv` and `by_type.csv`, each also without the 36 questions used to choose the prompts (504) and without ignore-the-question (480), except the length-adjusted and per-type tables.
+
+Scripts: `orig540_reqs.py`, `orig540_score.py`, `orig540_judge.py` (base gpt-oss-120b), `orig540_analyze.py`, `orig540_lenadj.py`. The figure is `../post_figs/fig1_elicited_control_540.png`.

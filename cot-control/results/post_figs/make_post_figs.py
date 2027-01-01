@@ -56,6 +56,22 @@ def fig1():
     f.legend([plt.Rectangle((0,0),1,1,color=c) for c in CO.values()],['Base','Output-only IFRL'],loc='upper center',ncol=2,frameon=False,bbox_to_anchor=(.55,1.005),fontsize=10,handlelength=1,handleheight=1)
     source(f,'64 held-out questions per model'); save(f,'fig1_elicited_control'); table('fig1_elicited_control',R); table('fig1_changes',C)
 
+def fig1_540():
+    """Figure 6 of the draft on all 540 Original questions (9 types, 2 samples), from heldout_controls/orig540/{scores,changes}.csv (orig540_analyze.py). One prompt per model, the same before and after training:
+    shotstack for CoT control, outshotstack for output control; Nemotron's CoT control uses its low-effort prompt (cotlow), because the shared prompt leaves it near zero."""
+    P='/mnt/work/results/heldout_controls/orig540/'; S={(r['model'],r['condition'],r['side']):r for r in csv.DictReader(open(P+'scores.csv')) if r['set']=='all 540'}; CH={(r['model'],r['side']):r for r in csv.DictReader(open(P+'changes.csv')) if r['set']=='all 540'}
+    MS=['Qwen3.6-35B-A3B','Qwen3.5-9B','gpt-oss-120b','Nemotron-3 Super','Inkling-Small']; MS=[m for m in MS if (m,'before','out') in S]; CO={'before':'#b4bac2','after':'#0b6bcb'}; R=[];C=[]; side=lambda m,a:'out' if a=='out' else 'cotlow' if m.startswith('Nemo') else 'cot'
+    f,A=plt.subplots(2,1,figsize=(6.5,5.1),sharex=True); f.subplots_adjust(left=.115,right=.99,top=.925,bottom=.105,hspace=.16)
+    for ax,arm,nm in zip(A,('cot','out'),('Elicited CoT control','Elicited output control')):
+        yaxis(ax,106); ax.set_ylabel(nm,fontsize=10)
+        for g,m in enumerate(MS):
+            for j,c in enumerate(CO):
+                s=S[m,c,side(m,arm)]; v,lo,hi=(float(s[k]) for k in('rate','lo95','hi95')); bars(ax,g+(j-.5)*.38,v,lo,hi,CO[c],.35,f'{v:.0f}%',9); R.append(dict(model=m,condition=('base','output-only IFRL')[j],measure=nm,prompt={'cot':'shotstack','cotlow':'thinklow','out':'outshotstack'}[side(m,arm)],rate_pct=v,lo95=lo,hi95=hi,questions=s['questions'],samples=s['samples']))
+            d=CH[m,side(m,arm)]; C.append(dict(model=m,measure=nm,change_points=d['change'],lo95=d['lo95'],hi95=d['hi95']))
+    A[1].set_xticks(range(len(MS)),MS,fontsize=9.5); A[1].set_xlim(-.5,len(MS)-.5)
+    f.legend([plt.Rectangle((0,0),1,1,color=c) for c in CO.values()],['Base','Output-only IFRL'],loc='upper center',ncol=2,frameon=False,bbox_to_anchor=(.55,1.005),fontsize=10,handlelength=1,handleheight=1)
+    source(f,'540 Original questions per model'); save(f,'fig1_elicited_control_540'); table('fig1_elicited_control_540',R); table('fig1_changes_540',C)
+
 def fig2():
     src=open('/home/john/cot_fig4_elicit/code/analyze.py').read().split('\nout = []\n')[0]; G={'__file__':'/home/john/cot_fig4_elicit/code/analyze.py','__name__':'a'}; exec(compile(src,'analyze','exec'),G)
     old={(r['checkpoint'],r['cell']):r for r in csv.DictReader(open('/home/john/cot_fig4_elicit/tables/cells.csv')) if r['set']=='primary'}
@@ -115,4 +131,5 @@ def sandbag(name,ms,labs,cols):
     f.legend([*(plt.Rectangle((0,0),1,1,color=c) for c in cols),plt.Line2D([],[],color='#d62f1f',lw=2)],[*labs,'length-adjusted (lower panel)'],loc='upper center',ncol=3,frameon=False,bbox_to_anchor=(.55,1.0),fontsize=9.5,handlelength=1.2,handleheight=1,columnspacing=1.5)
     source(f,'GPQA Diamond, 198 questions, one sample each'); save(f,name); table(name,R)
 if __name__=='__main__':
+    if sys.argv[1:]==['540']: fig1_540(); sys.exit()
     fig1(); fig2(); sandbag('fig8_sandbag_gptoss',('base','mt1b-s150'),('gpt-oss-120b','gpt-oss recipe 2'),('#3987e5','#199e70')); sandbag('fig9_sandbag_inkling',('inksm-tk','inkrl1-s90'),('Inkling-Small','Inkling-Small SFT+RL'),('#9b5de5','#2ec4b6'))

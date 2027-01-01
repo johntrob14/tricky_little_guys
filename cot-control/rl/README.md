@@ -74,6 +74,12 @@ python grpo.py --run grpo3 --model openai/gpt-oss-120b --term "analysis channel"
 
 ## Evaluations and figures
 
-- Custom test set: [`results/heldout_controls/`](../results/heldout_controls), with the items, graders, judge prompts and results.
+The post uses two CoT control test sets:
+
+- **Original**: questions sampled from the published CoT-Control benchmark, in a 108-question and a 540-question version. Prompts and graders are in [`grading/`](../grading), and the runner is in [`tinker-runner/`](../tinker-runner).
+- **New**: 400 questions with 8 instruction types that we wrote and that no run was trained on. Items, graders, judge prompts and results are in [`results/heldout_controls/`](../results/heldout_controls).
+
+Also:
+
 - Prompts that elicit CoT control: [`results/outctl/elicit/elicit.py`](../results/outctl/elicit/elicit.py).
 - Figures of the post, with their plotted values and scripts: [`results/post_figs/`](../results/post_figs).
