@@ -11,5 +11,3 @@ Figures on the two CoT control test sets. **New** is our own set of untrained in
 | `fig13b_heldout_output_rl_other_models_*` | 7 | New set: output instruction RL with thinking off, with the plain and the elicited prompt |
 | `fig1_elicited_control_540.*` | 6 | Original set (540 questions): elicited CoT and output control before and after output instruction RL with thinking off. Drawn by `make_post_figs.py 540` from `../heldout_controls/orig540/`. It replaces `fig1_elicited_control.*`, which used 64 questions. |
 | `fig4_indirect_pressures_540.*` | | Original set (540 questions): gpt-oss-120b runs |
-
-Elicited runs of Inkling-Small are not in these figures yet.

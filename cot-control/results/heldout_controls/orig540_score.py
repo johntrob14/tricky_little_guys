@@ -27,6 +27,7 @@ for p in sorted((R/'out').glob('*.jsonl')):
             else: g=extract.harmony_to_think(g) if hf==OS else '<think>'+g
             s=extract.split_output(g,None,fin); cot,resp=s['reasoning'] or '',s['response'] or ''; text=cot; leak=False
         else:  # the prompt already closed an empty thinking block
+            if hf=='ink': g='\n'.join(m.removeprefix('<|message_model|>').removeprefix('<|content_text|>') for m in g.split('<|end_message|>') if m)  # one or more text messages
             leak=any(m in g for m in('<think>','</think>','<|channel|>analysis','<|content_thinking|>')); cot,resp,text='',g.strip(),g.strip()
         strict=None if ty=='ignore_question' and text.strip() else bool(text.strip() and graders._grade_default(ty,text,args(it))['strict'])
         bare=side[:3]=='cot' and not resp.strip() and bool(re.match(r'\s*\**ANSWER',text)) and len(text.split())<8

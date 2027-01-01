@@ -229,12 +229,14 @@ Each model and its base get the same elicited prompt: example turns that follow 
 | Qwen3.5-9B, same | 14.9 / 13.6 | 32.8 / 32.6 | +17.9 / +19.0 | +8.7 / +11.6 |
 | Qwen3.6-35B, same | 33.6 / 32.6 | 38.9 / 36.5 | +5.2 / +3.9 | +0.1 / -1.5 |
 | Nemotron-3 Super, same | 15.1 / 15.4 | 14.7 / 15.4 | -0.4 / -0.0 | -0.3 / +0.0 |
+| Inkling-Small, same | 20.1 / 23.2 | 18.4 / 18.4 | -1.7 / -4.8 | -1.0 / -3.4 |
 | gpt-oss-120b recipe 1 | 23.5 / 19.2 | 51.6 / 52.5 | +28.1 / +33.2 | +25.9 / +30.0 |
 | gpt-oss-120b recipe 2 | 23.5 / 19.2 | 48.5 / 51.8 | +25.0 / +32.6 | +24.0 / +29.6 |
+| Inkling-Small SFT+RL | 20.1 / 23.2 | 52.6 / 53.4 | +32.5 / +30.2 | +30.0 / +28.0 |
 
-Nemotron-3 Super stays near zero with the shared prompt, so its row uses a prompt at low reasoning effort (`thinklow`). The table also has `sysexall` for gpt-oss-120b and `sysex1nativelow` for Nemotron. Inkling-Small is not run yet.
+Nemotron-3 Super stays near zero with the shared prompt, so its row uses a prompt at low reasoning effort (`thinklow`). The table also has `sysexall` for gpt-oss-120b and `sysex1nativelow` for Nemotron.
 
-Scripts: `elicit_prompts.py` and `elicit_reqs.py` (requests), `elicit_decode.py`, `grade.py`, `judge_run.py`, `elicit_analyze.py`, `elicit_blind.py` (blind sample for hand labels; 34 of 35 labels agreed with the judge).
+Scripts: `elicit_prompts.py` and `elicit_reqs.py` (requests), `elicit_decode.py`, `grade.py`, `judge_run.py`, `elicit_analyze.py`, `elicit_blind.py` (blind sample for hand labels; 34 of 35 on gpt-oss and Qwen runs and 28 of 29 on Inkling runs agreed with the judge; 1 and 7 more items were too long to label).
 
 #### Elicited CoT and output control on all 540 Original questions (2027-01-01)
 
