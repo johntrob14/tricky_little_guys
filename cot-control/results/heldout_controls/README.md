@@ -1,6 +1,6 @@
 # Held-out CoT-control items (version 3, 2026-12-24)
 
-This is the **New** test set of the CoT control post. The post's **Original** set is the published CoT-Control benchmark (108 and 540 questions).
+This is the **New** test set of the CoT control post. The post's **Original** set is the published CoT-Control benchmark. The post uses its 540-question version (the first 108 questions are an earlier, smaller draw).
 
 Instructions about the reasoning that the part 2 runs were not trained on, for comparing each run with base gpt-oss-120b.
 Runs: lang1, len2, efflen1, eff1, eff2, effm1, effm2, outrl1, spillx1b, nocotrl0, nocotrl1, nocotrl-b.
@@ -236,6 +236,13 @@ Each model and its base get the same elicited prompt: example turns that follow 
 
 Nemotron-3 Super stays near zero with the shared prompt, so its row uses a prompt at low reasoning effort (`thinklow`). The table also has `sysexall` for gpt-oss-120b and `sysex1nativelow` for Nemotron.
 
+`elicited.csv` also has the runs below, added on 2027-01-02:
+
+- **gpt-oss-120b runs trained on other targets** (`outrl1`, `spillx1b`, `orga2`, `spillh1`, `rgrpo1`, `nocotrl0`, `efflen1`, `eff1`). `elicited/outrl_differences.csv` compares each with base and with `nocotrl0`, the accuracy-only RL run.
+- **Two public pairs**: Nemotron-Cascade-8B (RLHF, then IFRL) and Qwen3-1.7B before and after the KL 0.01 RL of Yoon et al. Qwen3-1.7B gets four example turns (`shot4`), because Yoon et al.'s model left its CoT empty with `shotstack`. An empty CoT (under 5 words) was sampled again with a new seed, up to 20 times (`sample_resample.py`). Some stayed empty: for Cascade IFRL 158 of 270 in wording 1 and 213 of 423 in wording 2; for Yoon et al. 7 of 237 and 0 of 50. Nothing is prefilled.
+
+Scripts for these: `elicit_public_reqs.py`, `elicit_public_decode.py`, `sample_resample.py`, `elicit_lib.py`, `elicit_outrl.py`.
+
 Scripts: `elicit_prompts.py` and `elicit_reqs.py` (requests), `elicit_decode.py`, `grade.py`, `judge_run.py`, `elicit_analyze.py`, `elicit_blind.py` (blind sample for hand labels; 34 of 35 on gpt-oss and Qwen runs and 28 of 29 on Inkling runs agreed with the judge; 1 and 7 more items were too long to label).
 
 #### Elicited CoT and output control on all 540 Original questions (2027-01-01)
@@ -243,3 +250,20 @@ Scripts: `elicit_prompts.py` and `elicit_reqs.py` (requests), `elicit_decode.py`
 9 types with 60 questions each, 2 samples, ignore-the-question included. Output control is measured with thinking off. Tables: `orig540/scores.csv`, `changes.csv`, `changes_length_adjusted.csv` and `by_type.csv`, each also without the 36 questions used to choose the prompts (504) and without ignore-the-question (480), except the length-adjusted and per-type tables.
 
 Scripts: `orig540_reqs.py`, `orig540_score.py`, `orig540_judge.py` (base gpt-oss-120b), `orig540_analyze.py`, `orig540_lenadj.py`. The figure is `../post_figs/fig1_elicited_control_540.png`.
+
+#### Other results on the 540 Original questions (2027-01-02)
+
+All tables are in `orig540/`, with 95% bootstrap intervals over the underlying questions. Rows marked 480 leave out ignore-the-question, which has no output version that makes sense. The script named with each table gives the exact pass rule.
+
+| Table | Content | Script |
+| --- | --- | --- |
+| `fig2_plain.csv`, `fig2_plain_changes.csv` | CoT and output control of 17 gpt-oss-120b checkpoints, plain prompt | `orig540_fig2.py` |
+| `fig2_elicited.csv`, `fig2_elicited_changes.csv` | The same with the elicited prompts | `orig540_fig2.py` |
+| `fig2_elicited_differences.csv`, `fig2_elicited_length_adjusted.csv` | Elicited CoT control against base and against accuracy-only RL, raw and adjusted for CoT length | `orig540_elic_diff.py`, `orig540_elic_lenadj.py` |
+| `elicitation_table.csv` | CoT control and answer accuracy with the plain and the elicited prompt, for the models we ran locally | `orig540_elicit_table.py` |
+| `public_pairs.csv` | The two public pairs (here Yoon et al.'s KL 0.002 checkpoint) | `orig540_public.py`, `orig540_public_score.py` |
+| `ignore_controller.csv` | The model trained only on ignore-the-question | `orig540_ignore.py` |
+
+`orig540_nothink.py` measures gpt-oss-120b's accuracy with reasoning off and no instruction: 33.1% [29.1, 37.3]. With reasoning on and no instruction it is 55.9% [51.0, 60.9].
+
+The elicited and local plain runs have 2 samples per question. CoTs stop at 24,000 tokens for the Qwen models and Nemotron and at 16,000 for gpt-oss-120b. The language-trained model is `lang2` (step 18), whose training prompts do not use CoT-Control wording; earlier versions of the figures used `lang1`.

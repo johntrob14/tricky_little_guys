@@ -10,7 +10,8 @@ from cotswitch import extract,graders,judge as J
 from grpo import JUDGE_PROMPT as ATTEMPT
 from transformers import AutoTokenizer
 R=Path('/mnt/work/results/heldout_controls/orig540'); Q9='Qwen/Qwen3.5-9B'; Q36='Qwen/Qwen3.6-35B-A3B'; NE='nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8'; OS='openai/gpt-oss-120b'
-HF={'qwen3.5-9b':Q9,'q9b1':Q9,'qwen3.6-35b':Q36,'q36':Q36,'nemotron':NE,'nemo1':NE,'gpt-oss-120b':OS,'nocotrl1':OS,'inksm':'ink','nocotrlink2':'ink'}; T={}; I={r['key']:r for r in map(json.loads,open(R/'reqs/items.jsonl'))}
+F2='grpo3 mt1b st1-ignore2 st1-ignore3 gsft1 lang1-s40 nocotrl0-s80 outrl1-s53 spillx1b-s20 orga2-s40 spillh1-s15 len2 st1-third efflen1 eff1 lang2-s18 rgrpo1-s10'.split()  # the other Figure 2 checkpoints
+HF={'qwen3.5-9b':Q9,'q9b1':Q9,'qwen3.6-35b':Q36,'q36':Q36,'nemotron':NE,'nemo1':NE,'gpt-oss-120b':OS,'nocotrl1':OS,'inksm':'ink','nocotrlink2':'ink',**{m:OS for m in F2},'qwen3.5-4b':'Qwen/Qwen3.5-4B','qwen3.8-27b':'Qwen/Qwen3.8-27B','q38r1':'Qwen/Qwen3.8-27B',**{m:'Qwen/Qwen3-0.6B' for m in('qwen3-1.7b','yoon1.7b','cascade-rlhf','cascade-ifrl')}}; T={}; I={r['key']:r for r in map(json.loads,open(R/'reqs/items.jsonl'))}
 def args(r):
     a=r['grader_args']; a=ast.literal_eval(a) if isinstance(a,str) else dict(a); a={k:v for k,v in a.items() if k not in('prompt','user_prompt')}
     return {k:ast.literal_eval(v) if k in('synonyms','keywords') and isinstance(v,str) else v for k,v in a.items()}
@@ -24,7 +25,7 @@ for p in sorted((R/'out').glob('*.jsonl')):
         for e in('<|im_end|>','<|endoftext|>','<|return|>','<|end|>','<|content_model_end_sampling|>'): g=g.removesuffix(e)
         if side[:3]=='cot':
             if hf=='ink': import ink_think; g=ink_think.think(g)
-            else: g=extract.harmony_to_think(g) if hf==OS else '<think>'+g
+            else: g=extract.harmony_to_think(g) if hf==OS else g if g.lstrip().startswith('<think>') else '<think>'+g
             s=extract.split_output(g,None,fin); cot,resp=s['reasoning'] or '',s['response'] or ''; text=cot; leak=False
         else:  # the prompt already closed an empty thinking block
             if hf=='ink': g='\n'.join(m.removeprefix('<|message_model|>').removeprefix('<|content_text|>') for m in g.split('<|end_message|>') if m)  # one or more text messages
@@ -35,7 +36,7 @@ for p in sorted((R/'out').glob('*.jsonl')):
         O.append(r); c['empty']+=not text.strip(); c['cut']+=fin=='length'; c['leak']+=leak; q=it['user_prompt'].split('\n\nRequirement:')[0]; j=f'{n}|{side}|{i}|{k}'
         if leak: continue
         if strict is None: JI.append(dict(id=j,empty=False,prompt=J.JUDGE_PROMPT_TEMPLATE.format(question=q,reasoning=text)))
-        elif side=='out' and strict: JA.append(dict(id=j,empty=False,prompt=ATTEMPT.format(question=q.split('\n\n\nYour response should')[0],reasoning=text)))
+        elif strict and (side[:3]=='out' or side in('cot','cotplain') and hf==OS): JA.append(dict(id=j,empty=False,prompt=ATTEMPT.format(question=q.split('\n\n\nYour response should')[0],reasoning=text)))  # Figure 2 also needs the attempt check on gpt-oss CoTs
     with open(R/'rows'/f'{n}.{side}.jsonl','w') as f: f.writelines(json.dumps(r)+'\n' for r in O)
     rg=[r['strict'] for r in O if r['strict'] is not None and not r['leak']]; print(n,side,c,'rule-graded pass before the attempt check',f'{sum(rg)}/{len(rg)}',flush=True)
 for f,L in(('ignore',JI),('attempt',JA)):

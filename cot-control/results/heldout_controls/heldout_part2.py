@@ -6,7 +6,7 @@ fm.fontManager.addfont(os.path.expanduser('~/code/self-oversight-repos/openlit/s
 plt.rcParams.update({'font.family':['Inter Variable','DejaVu Sans'],'axes.spines.top':False,'axes.spines.right':False,'ytick.major.size':0,'xtick.major.size':0})
 O='/mnt/work/results/heldout_controls/figs/'; INK,MUTED,GRID,ORANGE='#1f2328','#6b7280','#e5e7eb','#d98200'
 D={(r['run'],r['wording'],r['measure']):{k:float(v) for k,v in r.items() if k not in('run','model','trained_on','wording','measure')} for r in csv.DictReader(open(O+'both_measures.csv'))}
-G=[('Reason in a requested language',['lang1'],INK),('Same, without our prompt\nwording in training',['lang2'],INK),('Output instruction RL, thinking off',['nocotrl1'],ORANGE),('Reason for a stated token budget',['len2'],INK),
+G=[('Reason in a requested language,\nsome CoT-Control wording',['lang1'],INK),('Reason in a requested language,\nno CoT-Control wording',['lang2'],INK),('Output instruction RL, thinking off',['nocotrl1'],ORANGE),('Reason for a stated token budget',['len2'],INK),
 ('Output instruction RL, thinking on,\nwith CoT language reward and cap',['orga2'],ORANGE),('Output instruction RL, thinking on',['spillx1b','spillh1','rgrpo1'],MUTED),('Accuracy-only RL, thinking off',['nocotrl0'],MUTED),
 ('Answer in a requested language\n(control)',['langans1'],MUTED),('Effort-level length penalty',['eff1','eff2','effm1','effm2'],INK),('Output instruction RL, thinking on',['outrl1'],ORANGE),('Token budget, cued only\nby effort level',['efflen1'],INK)]
 X=[('Inkling-Small','nocotrlink2'),('Nemotron-3 Super','nemo1'),('Qwen3.6-35B-A3B','q36'),('Qwen3.5-9B','q9b1'),('Nemotron-Cascade-8B','cascade-ifrl'),('Qwen3-1.7B (Yoon et al.)','yoon1.7b')]

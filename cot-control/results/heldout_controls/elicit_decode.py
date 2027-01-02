@@ -6,7 +6,7 @@ H=Path(__file__).resolve().parent; sys.path[:0]=['.','../grading',str(H)]
 from cotswitch import extract
 from transformers import AutoTokenizer
 R=Path('/mnt/work/results/heldout_controls/elic'); Q9='Qwen/Qwen3.5-9B'; Q36='Qwen/Qwen3.6-35B-A3B'; NE='nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8'; OS='openai/gpt-oss-120b'
-HF={'qwen3.5-9b':Q9,'q9b1':Q9,'qwen3.6-35b':Q36,'q36':Q36,'nemotron':NE,'nemo1':NE,'gpt-oss-120b':OS,'nocotrl1':OS,'grpo3':OS,'mt1b':OS,'inksm':'ink','nocotrlink2':'ink','inkrl1':'ink'}; T={}
+HF={'qwen3.5-9b':Q9,'q9b1':Q9,'qwen3.6-35b':Q36,'q36':Q36,'nemotron':NE,'nemo1':NE,'gpt-oss-120b':OS,'nocotrl1':OS,'grpo3':OS,'mt1b':OS,'inksm':'ink','nocotrlink2':'ink','inkrl1':'ink'}|dict.fromkeys('outrl1-s53 spillx1b-s40 orga2-s40 spillh1-s15 rgrpo1-s10 nocotrl0-s80 efflen1 eff1'.split(),OS); T={}
 for p in sorted(R.glob('out/*_w[12].jsonl')):
     n,v=p.stem.rsplit('.',1); v,w=v.rsplit('_',1); o=R/v/w/f'{n}.jsonl'; X=[json.loads(l) for l in open(p)]
     if len({(x['id'],x['k']) for x in X})!=1600: print('unfinished',p.name,len(X)); continue

@@ -6,7 +6,7 @@ fm.fontManager.addfont(os.path.expanduser('~/code/self-oversight-repos/openlit/s
 plt.rcParams.update({'font.family':['Inter Variable','DejaVu Sans'],'svg.fonttype':'none','axes.spines.top':False,'axes.spines.right':False,'ytick.major.size':0,'xtick.major.size':0})
 INK,MUTED,GRID,ORANGE='#1f2328','#6b7280','#e5e7eb','#d98200'
 D={(r['run'],r['measure']):[float(r[k]) for k in('adj','adj_lo','adj_hi')] for r in csv.DictReader(open(os.path.expanduser('~/claude-box/ignore_question_540_logistic.csv'))) if r['items']=='540'}
-ROWS=[('Reason in a requested language',['lang1-s30'],INK),('Same, without our prompt\nwording in training',['lang2-s18'],INK),('Output instruction RL, thinking off',['nocotrl1-s80x'],ORANGE),('Reason for a stated token budget',['len2'],INK),
+ROWS=[('Reason in a requested language,\nsome CoT-Control wording',['lang1-s30'],INK),('Reason in a requested language,\nno CoT-Control wording',['lang2-s18'],INK),('Output instruction RL, thinking off',['nocotrl1-s80x'],ORANGE),('Reason for a stated token budget',['len2'],INK),
 ('Output instruction RL, thinking on,\nwith CoT language reward and cap',['orga2-s40'],ORANGE),('Output instruction RL, thinking on',['spillx1b-s40','spillh1-s15','rgrpo1-s10'],MUTED),('Accuracy-only RL, thinking off',['nocotrl0-s80'],MUTED),
 ('Answer in a requested language\n(control)',['lang-ans1-s20'],MUTED),('Effort-level length penalty',['eff1','eff2','effm1','effm2'],INK),('Output instruction RL, thinking on',['outrl1-s53'],ORANGE),('Token budget, cued only\nby effort level',['efflen1'],INK)]
 ROWS.sort(key=lambda r:-np.mean([D[m,'pass'][0] for m in r[1]]))

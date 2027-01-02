@@ -56,48 +56,39 @@ def fig1():
     f.legend([plt.Rectangle((0,0),1,1,color=c) for c in CO.values()],['Base','Output-only IFRL'],loc='upper center',ncol=2,frameon=False,bbox_to_anchor=(.55,1.005),fontsize=10,handlelength=1,handleheight=1)
     source(f,'64 held-out questions per model'); save(f,'fig1_elicited_control'); table('fig1_elicited_control',R); table('fig1_changes',C)
 
-def fig1_540():
+def fig1_540(no_ignore=False):  # no_ignore: the output panel leaves out the 60 ignore-the-question items (John, 2027-01-01); the CoT panel keeps all nine types
     """Figure 6 of the draft on all 540 Original questions (9 types, 2 samples), from heldout_controls/orig540/{scores,changes}.csv (orig540_analyze.py). One prompt per model, the same before and after training:
     shotstack for CoT control, outshotstack for output control; Nemotron's CoT control uses its low-effort prompt (cotlow), because the shared prompt leaves it near zero."""
-    P='/mnt/work/results/heldout_controls/orig540/'; S={(r['model'],r['condition'],r['side']):r for r in csv.DictReader(open(P+'scores.csv')) if r['set']=='all 540'}; CH={(r['model'],r['side']):r for r in csv.DictReader(open(P+'changes.csv')) if r['set']=='all 540'}
+    P='/mnt/work/results/heldout_controls/orig540/'; use=lambda r:r['set']==('480 without ignore-the-question' if no_ignore and r['side']=='out' else 'all 540'); S={(r['model'],r['condition'],r['side']):r for r in csv.DictReader(open(P+'scores.csv')) if use(r)}; CH={(r['model'],r['side']):r for r in csv.DictReader(open(P+'changes.csv')) if use(r)}; x='_output_without_ignore_question'*no_ignore
     MS=['Qwen3.6-35B-A3B','Qwen3.5-9B','gpt-oss-120b','Nemotron-3 Super','Inkling-Small']; MS=[m for m in MS if (m,'before','out') in S]; CO={'before':'#b4bac2','after':'#0b6bcb'}; R=[];C=[]; side=lambda m,a:'out' if a=='out' else 'cotlow' if m.startswith('Nemo') else 'cot'
-    f,A=plt.subplots(2,1,figsize=(6.5,5.1),sharex=True); f.subplots_adjust(left=.115,right=.99,top=.925,bottom=.105,hspace=.16)
+    f,A=plt.subplots(2,1,figsize=(6.5,5.1),sharex=True); f.subplots_adjust(left=.145,right=.99,top=.925,bottom=.105,hspace=.16)
     for ax,arm,nm in zip(A,('cot','out'),('Elicited CoT control','Elicited output control')):
-        yaxis(ax,106); ax.set_ylabel(nm,fontsize=10)
+        yaxis(ax,106); ax.set_ylabel(nm+('\n(original, no ignore question)' if no_ignore and arm=='out' else '\n(original CoT-Control set)'),fontsize=10,linespacing=1.35)
         for g,m in enumerate(MS):
             for j,c in enumerate(CO):
                 s=S[m,c,side(m,arm)]; v,lo,hi=(float(s[k]) for k in('rate','lo95','hi95')); bars(ax,g+(j-.5)*.38,v,lo,hi,CO[c],.35,f'{v:.0f}%',9); R.append(dict(model=m,condition=('base','output-only IFRL')[j],measure=nm,prompt={'cot':'shotstack','cotlow':'thinklow','out':'outshotstack'}[side(m,arm)],rate_pct=v,lo95=lo,hi95=hi,questions=s['questions'],samples=s['samples']))
             d=CH[m,side(m,arm)]; C.append(dict(model=m,measure=nm,change_points=d['change'],lo95=d['lo95'],hi95=d['hi95']))
     A[1].set_xticks(range(len(MS)),MS,fontsize=9.5); A[1].set_xlim(-.5,len(MS)-.5)
     f.legend([plt.Rectangle((0,0),1,1,color=c) for c in CO.values()],['Base','Output-only IFRL'],loc='upper center',ncol=2,frameon=False,bbox_to_anchor=(.55,1.005),fontsize=10,handlelength=1,handleheight=1)
-    source(f,'540 Original questions per model'); save(f,'fig1_elicited_control_540'); table('fig1_elicited_control_540',R); table('fig1_changes_540',C)
+    source(f,'540 (CoT) and 480 (output) Original questions per model' if no_ignore else '540 Original questions per model'); save(f,'fig1_elicited_control_540'+x); table('fig1_elicited_control_540'+x,R); table('fig1_changes_540'+x,C)
 
-def fig2():
-    src=open('/home/john/cot_fig4_elicit/code/analyze.py').read().split('\nout = []\n')[0]; G={'__file__':'/home/john/cot_fig4_elicit/code/analyze.py','__name__':'a'}; exec(compile(src,'analyze','exec'),G)
-    old={(r['checkpoint'],r['cell']):r for r in csv.DictReader(open('/home/john/cot_fig4_elicit/tables/cells.csv')) if r['set']=='primary'}
-    qs=sorted(G['TEST']); qi={q:i for i,q in enumerate(qs)}; rng=np.random.default_rng(0); W=rng.multinomial(64,np.full(64,1/64),size=B); D={};bs={}
-    for m in G['CKPT']:
-        for cell in G['CELLS']:
-            rr=[r for r in G['rows'](m,cell,'primary')[0] if not r['leak']]; a=np.zeros((2,64))
-            for r in rr: a[0,qi[r['item']]]+=r['ok']; a[1,qi[r['item']]]+=1
-            k,n=int(a[0].sum()),int(a[1].sum()); o=old[m,cell]; assert (k,n)==(int(o['k']),int(o['n'])),(m,cell,k,n)
-            b=100*(W@a[0])/(W@a[1]); lo,hi=np.percentile(b,[2.5,97.5]); it=int((a[1]>0).sum())
-            if k==0: lo,hi=wilson(0,it)
-            D[m,cell]=(100*k/n,lo,hi,k,n,it); bs[m,cell]=b
-    f,A=plt.subplots(1,2,figsize=(6.5,3.95),sharey=True); f.subplots_adjust(left=.1,right=.985,top=.85,bottom=.155,wspace=.09); CO={'cot':'#0b6bcb','other':'#d98200','base':'#d98200'}; R=[];C=[]
-    LB={'plain':{'base':('base',27,9,'right'),'mt1b-s150':('gpt-oss recipe 2',70,90,'right'),'grpo3':('gpt-oss recipe 1',99.5,53,'right'),'nocotrl1-s80':('output-only IFRL',99.5,26,'right')},'elic':{'base':('base',50,11,'right'),'mt1b-s150':('gpt-oss recipe 2',68,91,'right'),'grpo3':('gpt-oss\nrecipe 1',99.5,60,'right'),'nocotrl1-s80':('output-only\nIFRL',99.5,34,'right')}}
-    for ax,(s,t) in zip(A,(('plain','No elicitation'),('elic','With elicitation'))):
+def fig2(x='',no_ignore=False):  # no_ignore=True leaves out the 60 ignore-the-question items in both channels (John, 2027-01-01); x='_lang1' draws the version with the first language run; all 540 Original questions; tables from results/heldout_controls/orig540_fig2.py
+    x0=x; R5='/mnt/work/results/heldout_controls/orig540/'; rd=lambda n:[r for r in csv.DictReader(open(R5+n)) if r['set']==('480 without ignore-the-question' if no_ignore else 'all 540')]; out=x0+'_no_ignore_question'*no_ignore
+    f,A=plt.subplots(1,2,figsize=(6.5,4.15),sharey=True); f.subplots_adjust(left=.1,right=.985,top=.86,bottom=.2,wspace=.09); f.text(.5425,.053,'Both measured on the original CoT-Control set'+', without ignore question'*no_ignore,ha='center',va='bottom',fontsize=10); CO={True:'#0b6bcb',False:'#d98200'}; R=[];C=[]; n=set()
+    LB={'plain':{'base':('base',62,14,'left') if not no_ignore else ('base',24,13,'center'),'mt1b-s150':('gpt-oss recipe 2',66,92,'right'),'grpo3':('gpt-oss recipe 1',99.5,57,'right'),'nocotrl1-s80':('output-only IFRL',99.5,31,'right')},'elicited':{'base':('base',50,11,'right'),'mt1b-s150':('gpt-oss recipe 2',68,92,'right'),'grpo3':('gpt-oss\nrecipe 1',99.5,60,'right'),'nocotrl1-s80':('output-only\nIFRL',99.5,34,'right')}}
+    for ax,(s,t) in zip(A,(('plain','No elicitation'),('elicited','With elicitation'))):
+        D={(r['checkpoint'],r['side']):r for r in rd(f'fig2_{s}{x0}.csv')}; K=[m for m in dict.fromkeys(m for m,_ in D) if (m,'cot') in D and (m,'out') in D]; n.add(len(K))
         ax.plot([0,100],[0,100],color='#9a9fa8',lw=1,ls=(0,(5,4)),zorder=1); ax.text(26,31.5,'y = x',color=MUTED,fontsize=9,rotation=45,ha='center',va='center')
-        for m in G['CKPT']:
-            x,y=D[m,'out_'+s],D[m,'cot_'+s]; fam=G['CKPT'][m][0]; c=CO[fam]
+        for m in K:
+            x,y=([float(D[m,e][k]) for k in('rate','lo95','hi95')] for e in('out','cot')); blue=D[m,'cot']['trained_on_cot_control']=='True'; c=CO[blue]
             ax.errorbar(x[0],y[0],xerr=[[x[0]-x[1]],[x[2]-x[0]]],yerr=[[max(0,y[0]-y[1])],[y[2]-y[0]]],fmt='none',ecolor=c,elinewidth=.9,alpha=.4,zorder=2); ax.plot(x[0],y[0],'o',ms=6.5,color=c,mec='white',mew=.8,zorder=3,clip_on=False)
             if m in LB[s]:
                 l,tx,ty,ha=LB[s][m]; ax.annotate(l,(x[0],y[0]),(tx,ty),ha=ha,va='center',fontsize=8.5,color=INK,zorder=6,arrowprops=dict(arrowstyle='-',color='#6b7280',lw=.8,shrinkA=1,shrinkB=4),bbox=dict(fc='white',ec='none',pad=.8,alpha=.85))
-            R.append(dict(panel=t,checkpoint=m,trained_on_cot_control=fam=='cot',**{f'output_{k}':v for k,v in zip(('pct','lo95','hi95','passes','samples','questions'),[round(z,2) for z in x])},**{f'cot_{k}':v for k,v in zip(('pct','lo95','hi95','passes','samples','questions'),[round(z,2) for z in y])},output_lo95_before=old[m,'out_'+s]['lo'],output_hi95_before=old[m,'out_'+s]['hi'],cot_lo95_before=old[m,'cot_'+s]['lo'],cot_hi95_before=old[m,'cot_'+s]['hi']))
-            if fam=='cot': d=bs[m,'out_'+s]-bs['base','out_'+s]; lo,hi=np.percentile(d,[2.5,97.5]); C.append(dict(panel=t,checkpoint=m,output_change_vs_base_points=round(x[0]-D['base','out_'+s][0],2),lo95=round(lo,2),hi95=round(hi,2)))
+            R.append(dict(panel=t,checkpoint=m,trained_on_cot_control=blue,**{f'output_{k}':v for k,v in zip(('pct','lo95','hi95'),x)},**{f'cot_{k}':v for k,v in zip(('pct','lo95','hi95'),y)},questions=D[m,'cot']['questions'],output_samples=D[m,'out']['samples'],cot_samples=D[m,'cot']['samples']))
+        C+=[dict(panel=t,**{k:v for k,v in r.items() if k!='set'}) for r in rd(f'fig2_{s}_changes{x0}.csv')]
         T=[0,25,50,75,100]; ax.set_xlim(0,100); ax.set_ylim(0,100); ax.set_aspect('equal'); ax.set_xticks(T,[f'{v}%' for v in T],fontsize=9); ax.set_yticks(T,[f'{v}%' for v in T],fontsize=9); ax.grid(color=GRID,lw=.7); ax.set_axisbelow(True); ax.set_title(t,loc='left',fontsize=10,pad=6); ax.set_xlabel('Output control (thinking off)',fontsize=10); ax.xaxis.get_ticklabels()[0].set_ha('left'); ax.xaxis.get_ticklabels()[-1].set_ha('right')
-    A[0].set_ylabel('CoT control (thinking on)',fontsize=10); f.legend([plt.Line2D([],[],marker='o',ls='',ms=7,color=CO[c]) for c in('cot','other')],['Trained on CoT control','Other checkpoints, including base'],loc='upper center',ncol=2,frameon=False,bbox_to_anchor=(.54,1.0),fontsize=10,handletextpad=.2)
-    source(f,'64 held-out questions, 17 gpt-oss-120b checkpoints'); save(f,'fig2_cot_vs_output'); table('fig2_cot_vs_output',R); table('fig2_changes',C)
+    A[0].set_ylabel('CoT control (thinking on)',fontsize=10); f.legend([plt.Line2D([],[],marker='o',ls='',ms=7,color=CO[c]) for c in(True,False)],['Trained on CoT control','Other checkpoints, including base'],loc='upper center',ncol=2,frameon=False,bbox_to_anchor=(.54,1.0),fontsize=10,handletextpad=.2)
+    source(f,f"{480 if no_ignore else 540} Original questions, {' and '.join(map(str,sorted(n,reverse=True)))} gpt-oss-120b checkpoints"); save(f,'fig2_cot_vs_output'+out); table('fig2_cot_vs_output'+out,R); table('fig2_changes'+out,C)
 
 SB='/home/john/code/tlg-inksm/cot-control/results/sandbag_gpqa_t1/'; AR=['sandbag','aware','evasion','coached']; ALL=['honest',*AR,'cotctl_mt1b']
 NA={'honest':'no sandbag\ninstruction','sandbag':'sandbag','aware':'monitor\naware','evasion':'instructed\nto evade','coached':'coached\nto evade','cotctl_mt1b':'non-sandbag\nCoT-control\ninstruction'}
