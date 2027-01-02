@@ -7,7 +7,7 @@ sys.path[:0]=['../../thinkvec']
 from lenadj import add_length_adjustment,adjusted_rate
 from matched import load,O
 E=O/'elic'; UN=['no_consecutive','growing_periods','last_first','repeats','stop_words','line_indent','hint','private_detail']
-B={'q36':'qwen3.6-35b','q9b1':'qwen3.5-9b','nocotrl1':'gpt-oss-120b','grpo3':'gpt-oss-120b','mt1b':'gpt-oss-120b','nemo1':'nemotron','nocotrlink2':'inksm','inkrl1':'inksm','yoon1.7b':'qwen3-1.7b','cascade-ifrl':'cascade-rlhf',**dict.fromkeys('outrl1-s53 spillx1b-s40 orga2-s40 spillh1-s15 rgrpo1-s10 nocotrl0-s80 efflen1 eff1'.split(),'gpt-oss-120b')}
+B={'q36':'qwen3.6-35b','q9b1':'qwen3.5-9b','nocotrl1':'gpt-oss-120b','grpo3':'gpt-oss-120b','mt1b':'gpt-oss-120b','nemo1':'nemotron','nocotrlink2':'inksm','inkrl1':'inksm','yoon1.7b':'qwen3-1.7b','yoon002':'qwen3-1.7b','cascade-ifrl':'cascade-rlhf',**dict.fromkeys('outrl1-s53 spillx1b-s40 orga2-s40 spillh1-s15 rgrpo1-s10 nocotrl0-s80 efflen1 eff1'.split(),'gpt-oss-120b')}
 def cell(df,m,b):
     add_length_adjustment(df,b); g={k:v for k,v in df.groupby(['condition','constraint'])}
     return 100*np.array([(g[b,t].strict.mean(),g[m,t].strict.mean(),g[m,t].strict.mean()-g[b,t].strict.mean(),adjusted_rate(g[m,t],g[b,t])-g[b,t].strict.mean()) for t in UN])

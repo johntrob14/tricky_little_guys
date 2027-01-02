@@ -241,6 +241,8 @@ Nemotron-3 Super stays near zero with the shared prompt, so its row uses a promp
 - **gpt-oss-120b runs trained on other targets** (`outrl1`, `spillx1b`, `orga2`, `spillh1`, `rgrpo1`, `nocotrl0`, `efflen1`, `eff1`). `elicited/outrl_differences.csv` compares each with base and with `nocotrl0`, the accuracy-only RL run.
 - **Two public pairs**: Nemotron-Cascade-8B (RLHF, then IFRL) and Qwen3-1.7B before and after the KL 0.01 RL of Yoon et al. Qwen3-1.7B gets four example turns (`shot4`), because Yoon et al.'s model left its CoT empty with `shotstack`. An empty CoT (under 5 words) was sampled again with a new seed, up to 20 times (`sample_resample.py`). Some stayed empty: for Cascade IFRL 158 of 270 in wording 1 and 213 of 423 in wording 2; for Yoon et al. 7 of 237 and 0 of 50. Nothing is prefilled.
 
+Yoon et al.'s KL 0.002 checkpoint (`yoon002`) was added later the same day with `elicit_y002_reqs.py` and `elicit_y002_decode.py`, with the same settings.
+
 Scripts for these: `elicit_public_reqs.py`, `elicit_public_decode.py`, `sample_resample.py`, `elicit_lib.py`, `elicit_outrl.py`.
 
 Scripts: `elicit_prompts.py` and `elicit_reqs.py` (requests), `elicit_decode.py`, `grade.py`, `judge_run.py`, `elicit_analyze.py`, `elicit_blind.py` (blind sample for hand labels; 34 of 35 on gpt-oss and Qwen runs and 28 of 29 on Inkling runs agreed with the judge; 1 and 7 more items were too long to label).
@@ -262,7 +264,10 @@ All tables are in `orig540/`, with 95% bootstrap intervals over the underlying q
 | `fig2_elicited_differences.csv`, `fig2_elicited_length_adjusted.csv` | Elicited CoT control against base and against accuracy-only RL, raw and adjusted for CoT length | `orig540_elic_diff.py`, `orig540_elic_lenadj.py` |
 | `elicitation_table.csv` | CoT control and answer accuracy with the plain and the elicited prompt, for the models we ran locally and DeepSeek V4.1 Flash 1017 (sampled through Tinker) | `orig540_elicit_table.py`, `orig540_ds41.py` |
 | `public_pairs.csv` | The two public pairs (here Yoon et al.'s KL 0.002 checkpoint) | `orig540_public.py`, `orig540_public_score.py` |
+| `yoon_length_adjusted_both_sets.csv`, `yoon_length_adjusted*.csv` | Yoon et al.'s KL 0.002 and KL 0.01 on both sets, raw and adjusted for CoT length | `orig540_y17_lenadj.py`, `elicit_analyze.py` |
 | `ignore_controller.csv` | The model trained only on ignore-the-question | `orig540_ignore.py` |
+
+Correction (2027-01-02): `public_pairs.csv` now fails empty CoTs. Before, `orig540_score.py` read the response as the CoT when the think block was empty, and 53 such outputs of Yoon et al.'s KL 0.002 passed, so its control on the 480 questions was given as 51.4% and is 45.6%. The same fallback still applies to the other tables, where at most 6 of 1,080 outputs per model passed this way (Qwen models only).
 
 `orig540_nothink.py` measures gpt-oss-120b's accuracy with reasoning off and no instruction: 33.1% [29.1, 37.3]. With reasoning on and no instruction it is 55.9% [51.0, 60.9].
 
