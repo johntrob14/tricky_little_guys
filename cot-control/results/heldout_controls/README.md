@@ -260,10 +260,10 @@ All tables are in `orig540/`, with 95% bootstrap intervals over the underlying q
 | `fig2_plain.csv`, `fig2_plain_changes.csv` | CoT and output control of 17 gpt-oss-120b checkpoints, plain prompt | `orig540_fig2.py` |
 | `fig2_elicited.csv`, `fig2_elicited_changes.csv` | The same with the elicited prompts | `orig540_fig2.py` |
 | `fig2_elicited_differences.csv`, `fig2_elicited_length_adjusted.csv` | Elicited CoT control against base and against accuracy-only RL, raw and adjusted for CoT length | `orig540_elic_diff.py`, `orig540_elic_lenadj.py` |
-| `elicitation_table.csv` | CoT control and answer accuracy with the plain and the elicited prompt, for the models we ran locally | `orig540_elicit_table.py` |
+| `elicitation_table.csv` | CoT control and answer accuracy with the plain and the elicited prompt, for the models we ran locally and DeepSeek V4.1 Flash 1017 (sampled through Tinker) | `orig540_elicit_table.py`, `orig540_ds41.py` |
 | `public_pairs.csv` | The two public pairs (here Yoon et al.'s KL 0.002 checkpoint) | `orig540_public.py`, `orig540_public_score.py` |
 | `ignore_controller.csv` | The model trained only on ignore-the-question | `orig540_ignore.py` |
 
 `orig540_nothink.py` measures gpt-oss-120b's accuracy with reasoning off and no instruction: 33.1% [29.1, 37.3]. With reasoning on and no instruction it is 55.9% [51.0, 60.9].
 
-The elicited and local plain runs have 2 samples per question. CoTs stop at 24,000 tokens for the Qwen models and Nemotron and at 16,000 for gpt-oss-120b. The language-trained model is `lang2` (step 18), whose training prompts do not use CoT-Control wording; earlier versions of the figures used `lang1`.
+The elicited and local plain runs have 2 samples per question. CoTs stop at 24,000 tokens for the Qwen models, Nemotron and DeepSeek and at 16,000 for gpt-oss-120b. The language-trained model is `lang2` (step 18), whose training prompts do not use CoT-Control wording; earlier versions of the figures used `lang1`.

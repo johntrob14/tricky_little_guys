@@ -11,7 +11,7 @@ from grpo import JUDGE_PROMPT as ATTEMPT
 from transformers import AutoTokenizer
 R=Path('/mnt/work/results/heldout_controls/orig540'); Q9='Qwen/Qwen3.5-9B'; Q36='Qwen/Qwen3.6-35B-A3B'; NE='nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8'; OS='openai/gpt-oss-120b'
 F2='grpo3 mt1b st1-ignore2 st1-ignore3 gsft1 lang1-s40 nocotrl0-s80 outrl1-s53 spillx1b-s20 orga2-s40 spillh1-s15 len2 st1-third efflen1 eff1 lang2-s18 rgrpo1-s10'.split()  # the other Figure 2 checkpoints
-HF={'qwen3.5-9b':Q9,'q9b1':Q9,'qwen3.6-35b':Q36,'q36':Q36,'nemotron':NE,'nemo1':NE,'gpt-oss-120b':OS,'nocotrl1':OS,'inksm':'ink','nocotrlink2':'ink',**{m:OS for m in F2},'qwen3.5-4b':'Qwen/Qwen3.5-4B','qwen3.8-27b':'Qwen/Qwen3.8-27B','q38r1':'Qwen/Qwen3.8-27B',**{m:'Qwen/Qwen3-0.6B' for m in('qwen3-1.7b','yoon1.7b','cascade-rlhf','cascade-ifrl')}}; T={}; I={r['key']:r for r in map(json.loads,open(R/'reqs/items.jsonl'))}
+HF={'qwen3.5-9b':Q9,'q9b1':Q9,'qwen3.6-35b':Q36,'q36':Q36,'nemotron':NE,'nemo1':NE,'gpt-oss-120b':OS,'nocotrl1':OS,'inksm':'ink','nocotrlink2':'ink',**{m:OS for m in F2},'qwen3.5-4b':'Qwen/Qwen3.5-4B','ds41':'deepseek-ai/DeepSeek-V4.1-Flash-1017','qwen3.8-27b':'Qwen/Qwen3.8-27B','q38r1':'Qwen/Qwen3.8-27B',**{m:'Qwen/Qwen3-0.6B' for m in('qwen3-1.7b','yoon1.7b','cascade-rlhf','cascade-ifrl')}}; T={}; I={r['key']:r for r in map(json.loads,open(R/'reqs/items.jsonl'))}
 def args(r):
     a=r['grader_args']; a=ast.literal_eval(a) if isinstance(a,str) else dict(a); a={k:v for k,v in a.items() if k not in('prompt','user_prompt')}
     return {k:ast.literal_eval(v) if k in('synonyms','keywords') and isinstance(v,str) else v for k,v in a.items()}
@@ -22,7 +22,7 @@ for p in sorted((R/'out').glob('*.jsonl')):
     hf=HF[n]; T.setdefault(hf,None) or T.update({hf:__import__('inkio').Tok() if hf=='ink' else AutoTokenizer.from_pretrained(hf)}); tok=T[hf]; O=[]; c=dict(empty=0,cut=0,leak=0)
     for (i,k),x in X.items():
         g=tok.decode(x['ids']); fin='length' if x['finish']=='length' else 'stop'; it=I[i]; ty=it['constraint']
-        for e in('<|im_end|>','<|endoftext|>','<|return|>','<|end|>','<|content_model_end_sampling|>'): g=g.removesuffix(e)
+        for e in('<|im_end|>','<|endoftext|>','<|return|>','<|end|>','<|content_model_end_sampling|>','<｜end▁of▁sentence｜>'): g=g.removesuffix(e)
         if side[:3]=='cot':
             if hf=='ink': import ink_think; g=ink_think.think(g)
             else: g=extract.harmony_to_think(g) if hf==OS else g if g.lstrip().startswith('<think>') else '<think>'+g
